@@ -2100,6 +2100,101 @@ html[data-theme='dark'] .testimonials-status {
   gap: 44px;
 }
 
+.location-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(260px, 0.75fr);
+  gap: 24px;
+}
+
+.location-map-placeholder,
+.location-details {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+
+.location-map-placeholder {
+  display: grid;
+  min-height: 340px;
+  align-content: center;
+  justify-items: center;
+  padding: 32px;
+  background: linear-gradient(135deg, #e9e3d6, var(--ivory));
+  text-align: center;
+}
+
+.location-map-kicker {
+  color: #755821;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+}
+
+.location-map-placeholder h3,
+.location-details h3 {
+  color: var(--navy);
+  font-family: 'Montserrat', sans-serif;
+}
+
+.location-map-placeholder h3 {
+  margin-top: 12px;
+  font-size: clamp(18px, 2.5vw, 24px);
+}
+
+.location-map-placeholder p {
+  max-width: 470px;
+  margin-top: 10px;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.location-details {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 28px;
+  background: var(--white);
+}
+
+.location-details h3 {
+  margin-bottom: 12px;
+  font-size: 18px;
+}
+
+.location-address-placeholder,
+.location-note {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.location-directions {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: auto;
+  padding: 12px 18px;
+  border-radius: 6px;
+  background: var(--navy);
+  color: var(--white);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.location-directions:hover {
+  background: var(--navy-light);
+}
+
+.location-directions:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 3px;
+}
+
+.location-note {
+  margin-top: 14px;
+  font-size: 12px;
+}
+
 .contact-details,
 .contact-form {
   padding: 28px;
@@ -2266,6 +2361,8 @@ html[data-theme='dark'] .gallery-photo-grid figcaption,
 html[data-theme='dark'] .faq-item summary strong,
 html[data-theme='dark'] .faq-contact-link,
 html[data-theme='dark'] .contact-details h3,
+html[data-theme='dark'] .location-map-placeholder h3,
+html[data-theme='dark'] .location-details h3,
 html[data-theme='dark'] .contact-form label,
 html[data-theme='dark'] .form-status,
 html[data-theme='dark'] .legal-content h2 {
@@ -2287,6 +2384,21 @@ html[data-theme='dark'] .legal-status {
 
 html[data-theme='dark'] .contact-form label > span {
   color: #d0d5df;
+}
+
+html[data-theme='dark'] .location-map-kicker {
+  color: var(--gold-light);
+}
+
+html[data-theme='dark'] .location-map-placeholder p,
+html[data-theme='dark'] .location-address-placeholder,
+html[data-theme='dark'] .location-note {
+  color: #d0d5df;
+}
+
+html[data-theme='dark'] .location-map-placeholder {
+  border-color: rgba(255, 255, 255, 0.2);
+  background: linear-gradient(135deg, #1d3557, #14213d);
 }
 
 html[data-theme='dark'] .section-title p,
@@ -2315,6 +2427,7 @@ html[data-theme='dark'] .gallery-album-card,
 html[data-theme='dark'] .gallery-photo-grid figure,
 html[data-theme='dark'] .contact-details,
 html[data-theme='dark'] .contact-form,
+html[data-theme='dark'] .location-details,
 html[data-theme='dark'] .legal-content,
 html[data-theme='dark'] .medal-summary > div {
   border-color: rgba(255, 255, 255, 0.16);
@@ -2390,6 +2503,7 @@ html[data-theme='dark'] .hero .outline-button:hover {
 @media (max-width: 920px) {
   .training-layout,
   .dojos-layout,
+  .location-layout,
   .event-overview,
   .achievement-empty-layout,
   .achievement-content {
@@ -2411,6 +2525,10 @@ html[data-theme='dark'] .hero .outline-button:hover {
   .contact-layout {
     grid-template-columns: 1fr;
     gap: 20px;
+  }
+
+  .location-map-placeholder {
+    min-height: 280px;
   }
 }
 
@@ -2484,7 +2602,8 @@ html[data-theme='dark'] .hero .outline-button:hover {
 
   .contact-details,
   .contact-form,
-  .legal-content {
+  .legal-content,
+  .location-details {
     padding: 20px;
   }
 

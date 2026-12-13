@@ -21,6 +21,7 @@ export default function Footer() {
         <div>
           <h4>Information</h4>
           <a href="#camps">Camps & Events</a>
+          <a href="#location">Find Us</a>
           <a href="#achievements">Achievements</a>
           <a href="#videos">Videos</a>
         </div>

@@ -13,6 +13,7 @@ const navigation = [
 
 const moreNavigation = [
   ['Teachers', 'teachers'],
+  ['Find Us', 'location'],
   ['News', 'news'],
   ['Live Updates', 'live-updates'],
   ['Achievements', 'achievements'],

@@ -265,6 +265,50 @@ function DojosSection() {
   )
 }
 
+function LocationSection() {
+  const mapsSearchUrl =
+    'https://www.google.com/maps/search/?api=1&query=Kendrapara+District+Wushu+Association'
+
+  return (
+    <section id="location" className="content-section location-section">
+      <SectionTitle
+        eyebrow="FIND US"
+        title="Our Location"
+        description="The association’s official address and map location are awaiting confirmation."
+      />
+      <div className="location-layout">
+        <div className="location-map-placeholder" role="status">
+          <span className="location-map-kicker">MAP PLACEHOLDER</span>
+          <h3>Official location awaiting confirmation</h3>
+          <p>
+            An embedded Google Map will be added when the association confirms
+            its address or map coordinates.
+          </p>
+        </div>
+        <aside className="location-details">
+          <h3>Official address</h3>
+          <p className="location-address-placeholder">
+            Pending association confirmation.
+          </p>
+          <a
+            className="location-directions"
+            href={mapsSearchUrl}
+            target="_blank"
+            rel="noreferrer"
+          >
+            Get Directions
+            <span aria-hidden="true">↗</span>
+          </a>
+          <p className="location-note">
+            Google Maps will search by association name. This is not a verified
+            location pin or route.
+          </p>
+        </aside>
+      </div>
+    </section>
+  )
+}
+
 function EventsCalendar({ events }) {
   const [displayMonth, setDisplayMonth] = useState(() => {
     const today = new Date()
@@ -1054,6 +1098,7 @@ function App() {
         <DisciplinesSection />
         <TrainingSection />
         <DojosSection />
+        <LocationSection />
         <EventsSection />
 
         <section id="teachers" className="content-section">
