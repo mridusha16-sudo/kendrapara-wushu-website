@@ -1,11 +1,11 @@
-import { Router } from 'express';
-import mongoose from 'mongoose';
+import { Router } from 'express'
+import mongoose from 'mongoose'
 
-const router = Router();
+const router = Router()
 
 router.get('/', (req, res) => {
-  const db = mongoose.connection.readyState === 1 ? 'connected' : 'disconnected';
-  res.json({ status: 'ok', db });
-});
+  const db = mongoose.connection.readyState === 1 ? 'connected' : 'disconnected'
+  res.json({ status: 'ok', db })
+})
 
-export default router;
+export default router

@@ -1,0 +1,7 @@
+**/node_modules/**
+**/dist/**
+**/coverage/**
+server/.env
+docs/*.docx
+docs/*.pdf
+docs/*.zip

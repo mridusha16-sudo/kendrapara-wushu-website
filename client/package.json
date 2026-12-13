@@ -7,17 +7,21 @@
     "dev": "vite",
     "build": "vite build",
     "lint": "oxlint",
+    "format": "prettier --write --ignore-path ../.prettierignore src vite.config.js package.json .oxlintrc.json index.html ../server/src ../tests ../README.md README.md ../docs/README.md ../docs/IMPLEMENTATION_PLAN.md ../AGENTS.md ../package.json ../.prettierrc.json ../.github/workflows/ci.yml",
+    "format:check": "prettier --check --ignore-path ../.prettierignore src vite.config.js package.json .oxlintrc.json index.html ../server/src ../tests ../README.md README.md ../docs/README.md ../docs/IMPLEMENTATION_PLAN.md ../AGENTS.md ../package.json ../.prettierrc.json ../.github/workflows/ci.yml",
     "preview": "vite preview"
   },
   "dependencies": {
     "react": "^19.3.1",
-    "react-dom": "^19.3.1"
+    "react-dom": "^19.3.1",
+    "react-router-dom": "^7.18.7"
   },
   "devDependencies": {
     "@types/react": "^19.3.0",
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.3.0",
     "oxlint": "^1.94.0",
+    "prettier": "^3.6.2",
     "vite": "^8.4.0"
   }
 }
