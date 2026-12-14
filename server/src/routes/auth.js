@@ -1,6 +1,13 @@
 import express from 'express'
 import { createRateLimiter } from '../middleware/auth.js'
-import { hashPassword, verifyPassword, generateToken } from '../utils/crypto.js'
+import {
+  hashPassword,
+  verifyPassword,
+  generateToken,
+  isCommonPassword,
+  generateTotpSecret,
+  verifyTotp,
+} from '../utils/crypto.js'
 import {
   createSession,
   destroySession,
@@ -44,6 +51,19 @@ router.post('/login', loginLimiter, async (req, res) => {
     res.status(401).json({ error: 'Invalid email or password.' })
     return
   }
+  if (user.mfaEnabled) {
+    const code = String(req.body?.totpCode || '')
+    if (!verifyTotp(user.totpSecret, code)) {
+      await writeAuditEvent({
+        actor: email,
+        action: 'login.failed',
+        outcome: 'failure',
+        metadata: { reason: 'invalid-mfa' },
+      })
+      res.status(401).json({ error: 'Invalid multi-factor code.' })
+      return
+    }
+  }
   const token = createSession(user.email)
   res.cookie('session', token, { httpOnly: true, sameSite: 'strict' })
   res.json({ ok: true })
@@ -80,6 +100,12 @@ router.post('/change-password', requireAuth, async (req, res) => {
     res.status(400).json({ error: 'Password must be at least 12 characters.' })
     return
   }
+  if (isCommonPassword(next)) {
+    res.status(400).json({
+      error: 'This password is too common. Choose a stronger password.',
+    })
+    return
+  }
   user.passwordHash = hashPassword(next)
   destroyUserSessions(user.email)
   await writeAuditEvent({
@@ -114,6 +140,12 @@ router.post('/reset-password', async (req, res) => {
     res.status(400).json({ error: 'Password must be at least 12 characters.' })
     return
   }
+  if (isCommonPassword(next)) {
+    res.status(400).json({
+      error: 'This password is too common. Choose a stronger password.',
+    })
+    return
+  }
   const user = users.get(entry.email)
   if (!user) {
     res.status(400).json({ error: 'Invalid or expired reset link.' })
@@ -125,6 +157,39 @@ router.post('/reset-password', async (req, res) => {
   await writeAuditEvent({
     actor: user.email,
     action: 'password.reset',
+    outcome: 'success',
+  })
+  res.json({ ok: true })
+})
+
+router.post('/mfa/setup', requireAuth, async (req, res) => {
+  const user = users.get(req.auth.userId)
+  if (!user) {
+    res.status(401).json({ error: 'Authentication required.' })
+    return
+  }
+  const secret = generateTotpSecret()
+  user.pendingTotpSecret = secret
+  res.json({ secret })
+})
+
+router.post('/mfa/verify', requireAuth, async (req, res) => {
+  const user = users.get(req.auth.userId)
+  if (!user || !user.pendingTotpSecret) {
+    res.status(400).json({ error: 'No pending MFA setup.' })
+    return
+  }
+  const code = String(req.body?.code || '')
+  if (!verifyTotp(user.pendingTotpSecret, code)) {
+    res.status(400).json({ error: 'Invalid MFA code.' })
+    return
+  }
+  user.totpSecret = user.pendingTotpSecret
+  user.mfaEnabled = true
+  delete user.pendingTotpSecret
+  await writeAuditEvent({
+    actor: user.email,
+    action: 'mfa.enabled',
     outcome: 'success',
   })
   res.json({ ok: true })
