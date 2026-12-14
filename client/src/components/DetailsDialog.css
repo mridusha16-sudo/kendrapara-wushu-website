@@ -1,0 +1,130 @@
+.details-dialog {
+  width: min(680px, calc(100vw - 32px));
+  max-width: none;
+  max-height: min(84vh, 860px);
+  margin: auto;
+  padding: 0;
+  overflow: auto;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--white);
+  color: var(--text);
+}
+
+.details-dialog::backdrop {
+  background: rgb(9 19 38 / 76%);
+}
+
+.details-dialog-content {
+  position: relative;
+  padding: 34px;
+}
+
+.details-dialog-close {
+  position: sticky;
+  z-index: 1;
+  top: 0;
+  float: right;
+  display: grid;
+  min-width: 40px;
+  height: 40px;
+  margin: -14px -14px 8px 12px;
+  padding: 0 12px;
+  place-items: center;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  background: var(--surface-cream);
+  color: var(--navy);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.details-dialog-eyebrow {
+  display: block;
+  margin: 4px 48px 10px 0;
+  color: var(--gold-deep);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.details-dialog h2 {
+  margin: 0 46px 20px 0;
+  color: var(--navy);
+  font-family: 'Montserrat', sans-serif;
+  font-size: clamp(22px, 3vw, 30px);
+  line-height: 1.25;
+}
+
+.details-dialog-image {
+  width: 100%;
+  max-height: 330px;
+  margin-bottom: 20px;
+  border-radius: 8px;
+  object-fit: cover;
+}
+
+.details-dialog-description {
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.75;
+  white-space: pre-line;
+}
+
+.details-dialog-video {
+  width: 100%;
+  margin-bottom: 20px;
+  overflow: hidden;
+  border-radius: 8px;
+  background: #000;
+  aspect-ratio: 16 / 9;
+}
+
+.details-dialog-video iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.details-dialog-action {
+  display: inline-flex;
+  margin-top: 20px;
+  color: var(--gold-deep);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+html[data-theme='dark'] .details-dialog {
+  border-color: rgba(255, 255, 255, 0.18);
+  background: var(--navy);
+  color: var(--text-on-dark);
+}
+
+html[data-theme='dark'] .details-dialog-close {
+  border-color: rgba(255, 255, 255, 0.2);
+  background: var(--navy-light);
+  color: var(--text-on-dark);
+}
+
+html[data-theme='dark'] .details-dialog-eyebrow,
+html[data-theme='dark'] .details-dialog-action {
+  color: var(--gold-light);
+}
+
+html[data-theme='dark'] .details-dialog h2 {
+  color: var(--text-on-dark);
+}
+
+html[data-theme='dark'] .details-dialog-description {
+  color: var(--text-on-dark-muted);
+}
+
+@media (max-width: 600px) {
+  .details-dialog-content {
+    padding: 26px 22px;
+  }
+}

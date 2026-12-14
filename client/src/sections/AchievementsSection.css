@@ -1,0 +1,211 @@
+.medal-card {
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--white);
+  padding-bottom: 20px;
+}
+
+.medal-card > img {
+  display: block;
+  width: 100%;
+  max-height: 240px;
+  object-fit: cover;
+}
+
+.medal-card > span {
+  display: block;
+  margin-top: 16px;
+  color: var(--gold-deep);
+  font-family: 'Montserrat', sans-serif;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-right: 20px;
+  margin-left: 20px;
+}
+
+.medal-card h4 {
+  margin-top: 8px;
+  color: var(--navy);
+  font-family: 'Montserrat', sans-serif;
+  font-size: 18px;
+}
+
+.medal-card p {
+  margin-top: 8px;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.medal-card > h4 {
+  margin-right: 20px;
+  margin-left: 20px;
+}
+
+.medal-card > p {
+  margin-right: 20px;
+  margin-left: 20px;
+}
+
+.achievement-empty-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  align-items: center;
+  gap: 28px;
+}
+
+.achievement-content {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: 28px;
+  align-items: start;
+}
+
+.achievement-empty-layout > img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 10px;
+  object-fit: cover;
+}
+
+.medal-summary {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 28px;
+}
+
+.medal-summary > div {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 20px;
+  border: 1px solid var(--border);
+  border-top: 3px solid var(--gold);
+  border-radius: 8px;
+  background: var(--white);
+}
+
+.medal-summary span {
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.medal-summary strong {
+  color: var(--navy);
+  font-family: 'Anton', sans-serif;
+  font-size: 32px;
+}
+
+.medal-highlights h3 {
+  margin-bottom: 14px;
+  color: var(--navy);
+  font-family: 'Montserrat', sans-serif;
+  font-size: 18px;
+}
+
+.competition-summaries h3 {
+  margin-bottom: 14px;
+  color: var(--navy);
+  font-family: 'Montserrat', sans-serif;
+  font-size: 18px;
+}
+
+.medal-highlights {
+  display: grid;
+  gap: 12px;
+}
+
+.competition-summaries > div {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 14px 0;
+  border-top: 1px solid var(--border);
+}
+
+.competition-summaries strong {
+  color: var(--navy);
+}
+
+.competition-summaries span {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+html[data-theme='dark'] .medal-card h4 {
+  color: var(--text-on-dark);
+}
+
+html[data-theme='dark'] .medal-highlights h3 {
+  color: var(--text-on-dark);
+}
+
+html[data-theme='dark'] .competition-summaries h3 {
+  color: var(--text-on-dark);
+}
+
+html[data-theme='dark'] .competition-summaries strong {
+  color: var(--text-on-dark);
+}
+
+html[data-theme='dark'] .medal-card > span {
+  color: var(--gold-light);
+}
+
+html[data-theme='dark'] .medal-card p {
+  color: var(--text-on-dark-muted);
+}
+
+html[data-theme='dark'] .competition-summaries span {
+  color: var(--text-on-dark-muted);
+}
+
+html[data-theme='dark'] .medal-card {
+  border-color: rgba(255, 255, 255, 0.16);
+  background: var(--navy);
+  color: var(--text-on-dark);
+}
+
+html[data-theme='dark'] .medal-summary > div {
+  border-color: rgba(255, 255, 255, 0.16);
+  background: var(--navy);
+  color: var(--text-on-dark);
+}
+
+html[data-theme='dark'] .medal-summary span {
+  color: var(--text-on-dark-soft);
+}
+
+html[data-theme='dark'] .competition-summaries > div {
+  border-color: rgba(255, 255, 255, 0.18);
+}
+
+@media (max-width: 920px) {
+  .achievement-empty-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 920px) {
+  .achievement-content {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 760px) {
+  .medal-summary {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 480px) {
+  .medal-summary > div {
+    padding: 15px;
+  }
+}

@@ -1,0 +1,14 @@
+.async-data-state {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.async-data-state .empty-state {
+  width: 100%;
+}
+
+.async-data-state > button {
+  border: 0;
+}

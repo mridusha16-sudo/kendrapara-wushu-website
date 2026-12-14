@@ -1,0 +1,123 @@
+.hero {
+  min-height: 680px;
+  width: 100%;
+  position: relative;
+  display: flex;
+  align-items: center;
+  background-color: var(--navy);
+  background-size: cover;
+  background-position: center;
+  overflow: hidden;
+}
+
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  min-height: 100%;
+  display: flex;
+  align-items: center;
+  padding: 90px 8%;
+  background: linear-gradient(
+    90deg,
+    rgba(9, 19, 38, 0.92) 0%,
+    rgba(9, 19, 38, 0.72) 48%,
+    rgba(9, 19, 38, 0.12) 100%
+  );
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 850px;
+  color: var(--white);
+}
+
+.eyebrow {
+  color: var(--gold);
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  margin-bottom: 25px;
+}
+
+.hero h1 {
+  font-family: 'Anton', sans-serif;
+  font-size: clamp(55px, 8vw, 112px);
+  line-height: 1.02;
+  letter-spacing: 1px;
+  margin-bottom: 25px;
+  text-transform: uppercase;
+  animation: heroFloat 4.8s ease-in-out infinite;
+}
+
+@keyframes heroFloat {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-13px);
+  }
+}
+
+.hero-content > p:not(.eyebrow) {
+  max-width: 650px;
+  font-size: 18px;
+  line-height: 1.8;
+  color: var(--hero-copy);
+  margin-bottom: 32px;
+}
+
+@media (max-width: 760px) {
+  .hero {
+    min-height: 580px;
+  }
+}
+
+@media (max-width: 760px) {
+  .hero-overlay {
+    padding: 65px 7%;
+    background: linear-gradient(
+      90deg,
+      rgba(9, 19, 38, 0.92),
+      rgba(9, 19, 38, 0.65)
+    );
+  }
+}
+
+@media (max-width: 760px) {
+  .hero h1 {
+    font-size: clamp(48px, 12vw, 75px);
+  }
+}
+
+@media (max-width: 760px) {
+  .hero-content > p:not(.eyebrow) {
+    font-size: 15px;
+  }
+}
+
+.hero .outline-button {
+  color: var(--white);
+}
+
+.hero .outline-button:hover {
+  color: var(--navy);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero h1 {
+    animation: none;
+    transition: none;
+  }
+}
+
+html[data-theme='dark'] .hero .outline-button {
+  color: var(--white);
+}
+
+html[data-theme='dark'] .hero .outline-button:hover {
+  color: var(--navy);
+}

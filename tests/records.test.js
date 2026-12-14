@@ -1,6 +1,10 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import { orderedRecords, visibleRecords } from '../client/src/data/records.js'
+import {
+  limitRecords,
+  orderedRecords,
+  visibleRecords,
+} from '../client/src/utils/records.js'
 
 test('visibleRecords includes only explicitly visible entries', () => {
   const records = [
@@ -34,4 +38,17 @@ test('orderedRecords sorts visible entries without mutating its input', () => {
 
 test('orderedRecords handles an empty collection', () => {
   assert.deepEqual(orderedRecords([]), [])
+})
+
+test('limitRecords applies finite and effectively unlimited display limits', () => {
+  const records = ['first', 'second', 'third']
+
+  assert.deepEqual(limitRecords(records, 0), [])
+  assert.deepEqual(limitRecords(records, 2), ['first', 'second'])
+  assert.deepEqual(limitRecords(records, Number.MAX_SAFE_INTEGER), records)
+})
+
+test('limitRecords rejects invalid display limits', () => {
+  assert.throws(() => limitRecords(['record'], -1), RangeError)
+  assert.throws(() => limitRecords(['record'], 1.5), RangeError)
 })

@@ -50,3 +50,28 @@
 - Check the affected visitor flows at desktop and mobile widths and in both
   themes when UI behavior or styling changes.
 - Add focused tests for new behavior and preserve existing user changes.
+
+## Permanent implementation rules
+
+- Keep JavaScript, JSX and CSS source files under 400 lines.
+- Keep one visitor-facing section component in its own file under `client/src/sections/`.
+- Access visitor content and records through `client/src/services/`; sections must
+  not import `client/src/data/` directly.
+- Keep static copy and navigation in `siteContent.js` and `navigation.js`. Keep
+  visibility switches and display limits in `siteConfig.js`.
+- Demo records belong in `client/src/data/demoData.js` or small files re-exported
+  by it. Demo mode must be explicitly enabled with `VITE_DEMO_DATA=true`.
+- Demo records must be visibly labelled as fictional and must never be presented
+  as verified association information.
+- Optimise website images as WebP with lowercase-hyphen filenames. Use
+  `getImageUrl()` from the media service instead of manual cache parameters.
+- Validate external URLs before using them. Only allow HTTP(S) values, and only
+  embed YouTube URLs through `youtube-nocookie.com`.
+- Store event ranges in `YYYY-MM-DD` `startDate`/`endDate` fields, not separate
+  year, month or day fields.
+- Preserve the visitor/single-page scope; do not add admin, authentication or
+  database-backed content management unless a future milestone explicitly
+  authorises it.
+- Do not invent association data. Preserve working UI and Git worktree changes.
+- Do not push, merge or create pull requests unless the user explicitly requests
+  it. Use a feature branch and commit only user-approved changes.
