@@ -1,0 +1,135 @@
+.faq-section {
+  background: var(--surface-cream);
+}
+
+.faq-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 0.72fr) minmax(0, 1.28fr);
+  align-items: start;
+  gap: 64px;
+}
+
+.faq-layout .section-title {
+  margin-bottom: 18px;
+  text-align: left;
+}
+
+.faq-contact-link {
+  display: inline-block;
+  padding-bottom: 5px;
+  border-bottom: 1px solid var(--gold);
+  color: var(--navy);
+  font-family: 'Montserrat', sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.faq-list {
+  border-top: 1px solid var(--border);
+}
+
+.faq-item {
+  border-bottom: 1px solid var(--border);
+}
+
+.faq-item summary {
+  display: grid;
+  min-height: 76px;
+  grid-template-columns: 42px 1fr 36px;
+  align-items: center;
+  gap: 14px;
+  cursor: pointer;
+  list-style: none;
+}
+
+.faq-item summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq-item summary > span:first-child {
+  color: var(--gold-accent);
+  font-family: 'Anton', sans-serif;
+  font-size: 22px;
+}
+
+.faq-item summary strong {
+  color: var(--navy);
+  font-family: 'Montserrat', sans-serif;
+  font-size: 15px;
+}
+
+.faq-plus {
+  display: grid;
+  width: 34px;
+  height: 34px;
+  place-items: center;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  color: var(--navy);
+  font-size: 20px;
+}
+
+.faq-item[open] .faq-plus {
+  color: var(--gold);
+}
+
+.faq-item > p {
+  padding: 0 52px 22px 56px;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+html[data-theme='dark'] .faq-item summary strong {
+  color: var(--text-on-dark);
+}
+
+html[data-theme='dark'] .faq-contact-link {
+  color: var(--text-on-dark);
+}
+
+html[data-theme='dark'] .faq-item summary > span:first-child {
+  color: var(--gold-light);
+}
+
+html[data-theme='dark'] .faq-item > p {
+  color: var(--text-on-dark-muted);
+}
+
+html[data-theme='dark'] .faq-list {
+  border-color: rgba(255, 255, 255, 0.18);
+}
+
+html[data-theme='dark'] .faq-item {
+  border-color: rgba(255, 255, 255, 0.18);
+}
+
+html[data-theme='dark'] .faq-section {
+  background: var(--navy);
+}
+
+html[data-theme='dark'] .faq-plus {
+  border-color: rgba(212, 175, 101, 0.5);
+  color: var(--gold-light);
+}
+
+@media (max-width: 920px) {
+  .faq-layout {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+}
+
+@media (max-width: 760px) {
+  .faq-item summary {
+    grid-template-columns: 34px 1fr 34px;
+    gap: 10px;
+  }
+}
+
+@media (max-width: 760px) {
+  .faq-item > p {
+    padding-left: 44px;
+    padding-right: 12px;
+  }
+}

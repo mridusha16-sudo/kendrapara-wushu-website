@@ -1,0 +1,223 @@
+.navbar,
+header.navbar {
+  width: 100%;
+  min-height: 88px;
+  padding: 15px 5%;
+  background: var(--navy);
+  color: var(--white);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 25px;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  border-bottom: 1px solid rgba(212, 175, 101, 0.25);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  flex-shrink: 0;
+}
+
+.brand-mark {
+  width: 48px;
+  height: 48px;
+  border: 2px solid var(--gold);
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: var(--gold);
+  font-weight: 800;
+  font-family: 'Montserrat', sans-serif;
+}
+
+.brand strong {
+  display: block;
+  color: var(--gold);
+  font-family: 'Montserrat', sans-serif;
+  font-size: 17px;
+  letter-spacing: 1px;
+}
+
+.brand small {
+  display: block;
+  margin-top: 4px;
+  color: var(--navbar-muted);
+  font-size: 12px;
+  letter-spacing: 0.5px;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 19px;
+}
+
+.nav-links a {
+  color: var(--white);
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: color 0.2s ease;
+}
+
+.nav-links a:hover {
+  color: var(--gold);
+}
+
+.more-menu {
+  position: relative;
+  cursor: pointer;
+}
+
+.more-dropdown {
+  display: none;
+  position: absolute;
+  right: 0;
+  top: 100%;
+  min-width: 190px;
+  padding: 12px;
+  margin-top: 15px;
+  background: var(--navy-light);
+  border: 1px solid rgba(212, 175, 101, 0.35);
+  border-radius: 8px;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.2);
+}
+
+.more-menu:hover .more-dropdown {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.more-menu:focus-within .more-dropdown {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.menu-toggle {
+  display: none;
+  background: transparent;
+  color: white;
+  border: 1px solid var(--gold);
+  border-radius: 6px;
+  padding: 8px 12px;
+  font-size: 22px;
+}
+
+.theme-toggle {
+  width: 45px;
+  height: 45px;
+  border-radius: 50%;
+  border: 1px solid var(--gold);
+  color: var(--gold);
+  background: transparent;
+  display: grid;
+  place-items: center;
+  font-size: 20px;
+}
+
+@media (max-width: 1100px) {
+  .navbar {
+    flex-wrap: wrap;
+  }
+}
+
+@media (max-width: 1100px) {
+  .nav-links {
+    gap: 13px;
+  }
+}
+
+@media (max-width: 760px) {
+  .navbar {
+    min-height: 75px;
+    padding: 12px 5%;
+  }
+}
+
+@media (max-width: 760px) {
+  .menu-toggle {
+    display: block;
+  }
+}
+
+@media (max-width: 760px) {
+  .nav-links {
+    display: none;
+    width: 100%;
+    align-items: flex-start;
+    flex-direction: column;
+    padding: 18px 0;
+  }
+}
+
+@media (max-width: 760px) {
+  .nav-links.open {
+    display: flex;
+  }
+}
+
+@media (max-width: 760px) {
+  .more-dropdown {
+    position: static;
+    margin-top: 12px;
+  }
+}
+
+@media (max-width: 480px) {
+  .brand strong {
+    font-size: 14px;
+  }
+}
+
+@media (max-width: 480px) {
+  .brand small {
+    font-size: 10px;
+  }
+}
+
+@media (max-width: 480px) {
+  .brand-mark {
+    width: 40px;
+    height: 40px;
+  }
+}
+
+.more-toggle {
+  border: 0;
+  padding: 6px 0;
+  background: transparent;
+  color: var(--white);
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.more-toggle:hover {
+  color: var(--gold);
+}
+
+.more-toggle[aria-expanded='true'] {
+  color: var(--gold);
+}
+
+.more-dropdown[hidden] {
+  display: none;
+}
+
+.more-dropdown:not([hidden]) {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.more-dropdown a {
+  color: var(--white);
+}

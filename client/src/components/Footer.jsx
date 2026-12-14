@@ -1,41 +1,29 @@
-export default function Footer() {
+import './Footer.css'
+const currentYear = new Date().getFullYear()
+
+export default function Footer({ content, navigation }) {
   return (
     <footer className="footer">
       <div className="footer-grid">
         <div>
-          <h3>Kendrapara Wushu</h3>
-          <p>
-            Kendrapara District Wushu Association. Promoting Wushu and
-            encouraging sporting excellence.
-          </p>
+          <h3>{content.brand}</h3>
+          <p>{content.description}</p>
         </div>
 
-        <div>
-          <h4>Quick Links</h4>
-          <a href="#about">About</a>
-          <a href="#dojos">Dojos</a>
-          <a href="#testimonials">Testimonials</a>
-          <a href="#gallery">Gallery</a>
-        </div>
-
-        <div>
-          <h4>Information</h4>
-          <a href="#camps">Camps & Events</a>
-          <a href="#location">Find Us</a>
-          <a href="#achievements">Achievements</a>
-          <a href="#videos">Videos</a>
-        </div>
-
-        <div>
-          <h4>Legal</h4>
-          <a href="#privacy">Privacy Policy</a>
-          <a href="#terms">Terms & Conditions</a>
-        </div>
+        {navigation.map((group) => (
+          <div key={group.title}>
+            <h4>{group.title}</h4>
+            {group.links.map(({ label, id }) => (
+              <a href={`#${id}`} key={id}>
+                {label}
+              </a>
+            ))}
+          </div>
+        ))}
       </div>
 
       <div className="footer-bottom">
-        © {new Date().getFullYear()} Kendrapara District Wushu Association. All
-        rights reserved.
+        © {currentYear} {content.copyright}
       </div>
     </footer>
   )

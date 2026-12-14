@@ -11,11 +11,11 @@ export const videoRecords = []
 export const faqItems = [
   {
     id: 'faq-pending-confirmation',
+    visible: true,
+    displayOrder: 1,
     question: 'FAQ question pending association confirmation',
     answer: 'An approved answer has not been provided yet.',
   },
 ]
 
 export const enquiryTypes = ['Training', 'Competition', 'Partnership', 'Other']
-
-export const liveUpdatesSource = null

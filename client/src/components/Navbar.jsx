@@ -1,47 +1,78 @@
-import { useEffect, useState } from 'react'
+import './Navbar.css'
+import { useEffect, useRef, useState } from 'react'
 
-const navigation = [
-  ['About', 'about'],
-  ['Disciplines', 'disciplines'],
-  ['Training', 'training'],
-  ['Dojos', 'dojos'],
-  ['Camps', 'camps'],
-  ['Testimonials', 'testimonials'],
-  ['Gallery', 'gallery'],
-  ['Videos', 'videos'],
-]
+function getInitialTheme() {
+  const saved = window.localStorage.getItem('theme')
+  if (saved === 'dark' || saved === 'light') return saved === 'dark'
+  return window.matchMedia('(prefers-color-scheme: dark)').matches
+}
 
-const moreNavigation = [
-  ['Teachers', 'teachers'],
-  ['Find Us', 'location'],
-  ['News', 'news'],
-  ['Live Updates', 'live-updates'],
-  ['Achievements', 'achievements'],
-  ['FAQs', 'faqs'],
-  ['Contact Us', 'contact'],
-]
-
-export default function Navbar() {
+export default function Navbar({ content, navigation }) {
   const [menuOpen, setMenuOpen] = useState(false)
   const [moreOpen, setMoreOpen] = useState(false)
-  const [dark, setDark] = useState(false)
+  const [dark, setDark] = useState(getInitialTheme)
+  const moreRef = useRef(null)
+  const moreToggleRef = useRef(null)
 
   useEffect(() => {
     document.documentElement.dataset.theme = dark ? 'dark' : 'light'
   }, [dark])
+
+  useEffect(() => {
+    function handlePointerDown(event) {
+      if (moreOpen && !moreRef.current?.contains(event.target)) {
+        setMoreOpen(false)
+        moreToggleRef.current?.focus()
+      }
+    }
+
+    function handleKeyDown(event) {
+      if (event.key === 'Escape' && moreOpen) {
+        event.preventDefault()
+        setMoreOpen(false)
+        moreToggleRef.current?.focus()
+      }
+    }
+
+    document.addEventListener('pointerdown', handlePointerDown)
+    document.addEventListener('keydown', handleKeyDown)
+    return () => {
+      document.removeEventListener('pointerdown', handlePointerDown)
+      document.removeEventListener('keydown', handleKeyDown)
+    }
+  }, [moreOpen])
+
+  useEffect(() => {
+    const media = window.matchMedia('(prefers-color-scheme: dark)')
+    function handleSystemTheme(event) {
+      if (!window.localStorage.getItem('theme')) {
+        setDark(event.matches)
+      }
+    }
+    media.addEventListener('change', handleSystemTheme)
+    return () => media.removeEventListener('change', handleSystemTheme)
+  }, [])
 
   function closeNavigation() {
     setMenuOpen(false)
     setMoreOpen(false)
   }
 
+  function toggleTheme() {
+    setDark((current) => {
+      const next = !current
+      window.localStorage.setItem('theme', next ? 'dark' : 'light')
+      return next
+    })
+  }
+
   return (
     <header className="navbar">
       <a href="#home" className="brand" onClick={closeNavigation}>
-        <span className="brand-mark">KW</span>
+        <span className="brand-mark">{content.brandMark}</span>
         <span>
-          <strong>KENDRAPARA WUSHU</strong>
-          <small>District Wushu Association</small>
+          <strong>{content.brand}</strong>
+          <small>{content.district}</small>
         </span>
       </a>
 
@@ -49,7 +80,7 @@ export default function Navbar() {
         type="button"
         className="menu-toggle"
         onClick={() => setMenuOpen((isOpen) => !isOpen)}
-        aria-label="Toggle navigation"
+        aria-label={content.toggleNavigation}
         aria-expanded={menuOpen}
         aria-controls="primary-navigation"
       >
@@ -58,33 +89,34 @@ export default function Navbar() {
 
       <nav
         id="primary-navigation"
-        aria-label="Main navigation"
+        aria-label={content.mainNavigation}
         className={menuOpen ? 'nav-links open' : 'nav-links'}
       >
-        {navigation.map(([name, id]) => (
+        {navigation.primary.map(({ label, id }) => (
           <a key={id} href={`#${id}`} onClick={closeNavigation}>
-            {name}
+            {label}
           </a>
         ))}
 
-        <div className={`more-menu${moreOpen ? ' is-open' : ''}`}>
+        <div ref={moreRef} className={`more-menu${moreOpen ? ' is-open' : ''}`}>
           <button
+            ref={moreToggleRef}
             type="button"
             className="more-toggle"
             aria-expanded={moreOpen}
             aria-controls="more-navigation"
             onClick={() => setMoreOpen((isOpen) => !isOpen)}
           >
-            More <span aria-hidden="true">▾</span>
+            {content.more} <span aria-hidden="true">▾</span>
           </button>
           <div
             id="more-navigation"
             className="more-dropdown"
             hidden={!moreOpen}
           >
-            {moreNavigation.map(([name, id]) => (
+            {navigation.more.map(({ label, id }) => (
               <a key={id} href={`#${id}`} onClick={closeNavigation}>
-                {name}
+                {label}
               </a>
             ))}
           </div>
@@ -93,8 +125,10 @@ export default function Navbar() {
         <button
           type="button"
           className="theme-toggle"
-          onClick={() => setDark(!dark)}
-          aria-label={dark ? 'Switch to light mode' : 'Switch to dark mode'}
+          onClick={toggleTheme}
+          aria-label={
+            dark ? content.switchToLightMode : content.switchToDarkMode
+          }
           aria-pressed={dark}
         >
           {dark ? '☀️' : '🌙'}

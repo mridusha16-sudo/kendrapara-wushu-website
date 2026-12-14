@@ -1,13 +1,32 @@
+import './NewsTicker.css'
 import { useState } from 'react'
 
-export default function NewsTicker({ items, label }) {
+export default function NewsTicker({
+  items,
+  label,
+  copy,
+  loading = false,
+  error,
+  retry,
+}) {
   const [paused, setPaused] = useState(false)
   const updates = items
 
   return (
     <div className="ticker">
       <span className="ticker-label">{label}</span>
-      {updates.length > 0 ? (
+      {loading ? (
+        <p className="ticker-empty" role="status">
+          {copy.loading}
+        </p>
+      ) : error ? (
+        <div className="ticker-request-error" role="alert">
+          <p className="ticker-empty">{error.message}</p>
+          <button type="button" className="ticker-retry" onClick={retry}>
+            {copy.retry}
+          </button>
+        </div>
+      ) : updates.length > 0 ? (
         <>
           <div className="ticker-window">
             <div className={`ticker-content${paused ? ' is-paused' : ''}`}>
@@ -27,13 +46,11 @@ export default function NewsTicker({ items, label }) {
             aria-pressed={paused}
             onClick={() => setPaused((isPaused) => !isPaused)}
           >
-            {paused ? 'Resume' : 'Pause'}
+            {paused ? copy.resume : copy.pause}
           </button>
         </>
       ) : (
-        <p className="ticker-empty">
-          No verified updates are available to display.
-        </p>
+        <p className="ticker-empty">{copy.empty}</p>
       )}
     </div>
   )

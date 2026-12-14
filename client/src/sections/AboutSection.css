@@ -1,0 +1,127 @@
+.about-story {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  align-items: center;
+  gap: clamp(28px, 5vw, 72px);
+  max-width: 1180px;
+  margin: 0 auto;
+}
+
+.about-story-copy h3,
+.about-mission-card h3 {
+  margin-bottom: 14px;
+  color: var(--section-title-color);
+  font-family: 'Montserrat', sans-serif;
+  font-size: clamp(21px, 2.4vw, 28px);
+  font-weight: 800;
+}
+
+.about-story-copy p,
+.about-mission-card p {
+  color: var(--section-description-color);
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+.about-learn-more {
+  margin-top: 24px;
+}
+
+.about-story-visual {
+  position: relative;
+  min-height: 340px;
+  overflow: hidden;
+  border-radius: 12px;
+  background: var(--surface-stone);
+}
+
+.about-story-visual img {
+  width: 100%;
+  height: 100%;
+  min-height: 340px;
+  object-fit: cover;
+}
+
+.about-story-badge {
+  position: absolute;
+  top: 18px;
+  left: 18px;
+  padding: 8px 12px;
+  border: 1px solid rgba(212, 175, 101, 0.55);
+  border-radius: 20px;
+  background: var(--navy);
+  color: var(--gold-light);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.about-story-visual figcaption {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  padding: 18px 22px;
+  background: rgb(9 19 38 / 84%);
+  color: var(--white);
+  font-family: 'Montserrat', sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.about-mission-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  max-width: 1180px;
+  margin: 28px auto 0;
+}
+
+.about-mission-card {
+  padding: 24px;
+  border: 1px solid var(--border);
+  border-top: 3px solid var(--gold);
+  border-radius: 10px;
+  background: var(--white);
+}
+
+.about-mission-number {
+  display: block;
+  margin-bottom: 10px;
+  color: var(--gold-deep);
+  font-family: 'Montserrat', sans-serif;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+}
+
+.about-mission-card h3 {
+  margin-bottom: 8px;
+  font-size: 18px;
+}
+
+html[data-theme='dark'] .about-mission-card {
+  border-color: rgba(255, 255, 255, 0.16);
+  border-top-color: var(--gold);
+  background: var(--navy);
+}
+
+html[data-theme='dark'] .about-mission-number {
+  color: var(--gold-light);
+}
+
+@media (max-width: 760px) {
+  .about-story {
+    grid-template-columns: 1fr;
+  }
+
+  .about-story-visual,
+  .about-story-visual img {
+    min-height: 280px;
+  }
+}
+
+@media (max-width: 520px) {
+  .about-mission-grid {
+    grid-template-columns: 1fr;
+  }
+}

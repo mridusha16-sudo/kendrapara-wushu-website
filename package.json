@@ -9,8 +9,9 @@
     "format": "npm --prefix client run format",
     "format:check": "npm --prefix client run format:check",
     "lint": "npm --prefix client exec -- oxlint --config client/.oxlintrc.json client/src server/src",
+    "check:size": "node scripts/check-file-size.mjs",
     "test": "node --test",
     "build": "npm --prefix client run build",
-    "ci": "npm run format:check && npm run lint && npm test && npm run build"
+    "ci": "npm run format:check && npm run check:size && npm run lint && npm test && npm run build"
   }
 }

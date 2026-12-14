@@ -1,0 +1,33 @@
+.empty-state {
+  padding: 24px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--white);
+}
+
+.empty-state h3 {
+  color: var(--navy);
+  font-family: 'Montserrat', sans-serif;
+  font-size: 16px;
+  line-height: 1.45;
+}
+
+.empty-state p {
+  margin-top: 8px;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+html[data-theme='dark'] .empty-state {
+  border-color: rgba(255, 255, 255, 0.16);
+  background: var(--navy-light);
+}
+
+html[data-theme='dark'] .empty-state h3 {
+  color: var(--text-on-dark-soft);
+}
+
+html[data-theme='dark'] .empty-state p {
+  color: var(--text-on-dark-soft);
+}

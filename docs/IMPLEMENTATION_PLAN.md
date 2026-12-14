@@ -8,6 +8,9 @@
 - Establish persistent repository rules, current project documentation,
   formatting, lint, test, and root CI commands.
 - Run the same root CI command locally and in GitHub Actions.
+- Add ISO date ranges, optimised WebP media references, safe URL validation,
+  accessible navigation/form controls, persistent theme preference, the
+  unified sponsor collection, and the approved three-tier teacher hierarchy.
 
 ## Milestone 1: Visitor-facing website
 

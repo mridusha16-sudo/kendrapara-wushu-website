@@ -1,0 +1,109 @@
+import './DetailsDialog.css'
+import { useId, useRef } from 'react'
+
+export default function DetailsDialog({
+  actionLabel,
+  actionUrl,
+  children,
+  closeLabel,
+  description,
+  eyebrow,
+  image,
+  imageAlt = '',
+  title,
+  triggerClassName,
+  triggerLabel,
+  videoEmbedUrl,
+}) {
+  const dialogRef = useRef(null)
+  const triggerRef = useRef(null)
+  const titleId = useId()
+  const descriptionId = useId()
+
+  function openDialog(event) {
+    const dialog = dialogRef.current
+    if (!dialog || dialog.open) return
+
+    triggerRef.current = event.currentTarget
+    dialog.showModal()
+  }
+
+  function closeDialog() {
+    if (dialogRef.current?.open) dialogRef.current.close()
+  }
+
+  function handleCancel(event) {
+    event.preventDefault()
+    closeDialog()
+  }
+
+  function restoreTriggerFocus() {
+    triggerRef.current?.focus()
+    triggerRef.current = null
+  }
+
+  return (
+    <>
+      <button
+        ref={triggerRef}
+        type="button"
+        className={triggerClassName}
+        onClick={openDialog}
+      >
+        {triggerLabel}
+      </button>
+      <dialog
+        className="details-dialog"
+        ref={dialogRef}
+        aria-labelledby={titleId}
+        aria-describedby={description ? descriptionId : undefined}
+        onCancel={handleCancel}
+        onClose={restoreTriggerFocus}
+      >
+        <div className="details-dialog-content">
+          <button
+            type="button"
+            className="details-dialog-close"
+            onClick={closeDialog}
+            aria-label={closeLabel}
+            autoFocus
+          >
+            {closeLabel}
+          </button>
+          {eyebrow && <span className="details-dialog-eyebrow">{eyebrow}</span>}
+          <h2 id={titleId}>{title}</h2>
+          {image && (
+            <img className="details-dialog-image" src={image} alt={imageAlt} />
+          )}
+          {videoEmbedUrl && (
+            <div className="details-dialog-video">
+              <iframe
+                src={videoEmbedUrl}
+                title={title}
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                referrerPolicy="strict-origin-when-cross-origin"
+                allowFullScreen
+              />
+            </div>
+          )}
+          {description && (
+            <p className="details-dialog-description" id={descriptionId}>
+              {description}
+            </p>
+          )}
+          {children}
+          {actionUrl && actionLabel && (
+            <a
+              className="details-dialog-action"
+              href={actionUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              {actionLabel}
+            </a>
+          )}
+        </div>
+      </dialog>
+    </>
+  )
+}

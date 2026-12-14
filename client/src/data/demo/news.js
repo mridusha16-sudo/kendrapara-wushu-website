@@ -1,0 +1,133 @@
+import { demoCompetitionImage, demoImage, demoMedalImage } from './common.js'
+
+export const demoNewsRecords = [
+  {
+    id: 'demo-news-1',
+    headline:
+      'DEMO ONLY: An intentionally very long sample news headline to check how the page handles a lengthy title without implying this event or announcement is real',
+    shortDescription: 'Fictional summary for layout and interaction testing.',
+    fullContent:
+      'This entire article is fictional demonstration content. It does not describe an actual association event, result, person, or announcement.',
+    coverImage: demoCompetitionImage,
+    publicationDate: 'Demo date: 13 Dec 2026',
+    category: 'Demo competition',
+    featured: true,
+    displayOrder: 1,
+    visible: true,
+  },
+  {
+    id: 'demo-news-2',
+    headline: 'DEMO ONLY: Sample training update',
+    shortDescription:
+      'A fictional training summary used for interface testing.',
+    fullContent: 'Fictional article body for testing the details dialog.',
+    coverImage: demoImage,
+    publicationDate: 'Demo date: 14 Dec 2026',
+    category: 'Demo training',
+    featured: false,
+    displayOrder: 2,
+    visible: true,
+  },
+  {
+    id: 'demo-news-3',
+    headline: 'DEMO ONLY: Sample association note',
+    shortDescription: 'A fictional note for testing news cards.',
+    fullContent: 'Fictional article body; this is not association information.',
+    coverImage: demoMedalImage,
+    publicationDate: 'Demo date: 15 Dec 2026',
+    category: 'Demo association',
+    featured: false,
+    displayOrder: 3,
+    visible: true,
+  },
+  {
+    id: 'demo-news-hidden',
+    headline: 'DEMO ONLY: Hidden news record',
+    shortDescription: 'This hidden record should not be displayed.',
+    fullContent: 'Fictional hidden record.',
+    coverImage: demoImage,
+    publicationDate: 'Demo date: 16 Dec 2026',
+    category: 'Demo',
+    featured: false,
+    displayOrder: 4,
+    visible: false,
+  },
+]
+
+export const demoAnnouncementRecords = [
+  {
+    id: 'demo-announcement-1',
+    heading: 'DEMO ONLY: Sample schedule notice',
+    shortDescription: 'Fictional notice for live-update testing.',
+    link: '#contact',
+    sourceType: 'announcement',
+    displayOrder: 1,
+    visible: true,
+  },
+  {
+    id: 'demo-announcement-2',
+    heading: 'DEMO ONLY: Sample registration reminder',
+    shortDescription: 'Fictional reminder; no registration is available.',
+    link: '#contact',
+    sourceType: 'announcement',
+    displayOrder: 2,
+    visible: true,
+  },
+  {
+    id: 'demo-announcement-3',
+    heading: 'DEMO ONLY: Sample visitor information',
+    shortDescription: 'Fictional announcement for layout checks.',
+    link: '#about',
+    sourceType: 'announcement',
+    displayOrder: 3,
+    visible: true,
+  },
+  {
+    id: 'demo-announcement-hidden',
+    heading: 'DEMO ONLY: Hidden announcement',
+    shortDescription: 'This hidden notice must not appear.',
+    link: '#contact',
+    sourceType: 'announcement',
+    displayOrder: 4,
+    visible: false,
+  },
+]
+
+export const demoManualUpdateRecords = [
+  {
+    id: 'demo-manual-1',
+    heading: 'DEMO ONLY: Sample manual update one',
+    shortDescription: 'Fictional manually entered update for testing.',
+    link: '#news',
+    sourceType: 'manual',
+    displayOrder: 1,
+    visible: true,
+  },
+  {
+    id: 'demo-manual-2',
+    heading: 'DEMO ONLY: Sample manual update two',
+    shortDescription: 'Another fictional update.',
+    link: '#events',
+    sourceType: 'manual',
+    displayOrder: 2,
+    visible: true,
+  },
+  {
+    id: 'demo-manual-3',
+    heading: 'DEMO ONLY: Sample manual update three',
+    shortDescription: 'Fictional update to check the combined feed.',
+    link: '#about',
+    sourceType: 'manual',
+    displayOrder: 3,
+    visible: true,
+  },
+  {
+    id: 'demo-manual-hidden',
+    heading: 'DEMO ONLY: Hidden manual update',
+    shortDescription: 'This hidden update should not be rendered.',
+    link: '#news',
+    sourceType: 'manual',
+    displayOrder: 4,
+    visible: false,
+  },
+]
