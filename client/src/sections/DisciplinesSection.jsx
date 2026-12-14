@@ -1,5 +1,6 @@
 import './DisciplinesSection.css'
 import SectionTitle from '../components/SectionTitle.jsx'
+import { getImageUrl } from '../services/mediaService.js'
 
 export default function DisciplinesSection({ content }) {
   const copy = content.sections.disciplines
@@ -15,7 +16,7 @@ export default function DisciplinesSection({ content }) {
         {copy.items.map((discipline) => (
           <article className="discipline-card" key={discipline.title}>
             <img
-              src={discipline.image}
+              src={getImageUrl(discipline.image)}
               alt={discipline.imageAlt}
               loading="lazy"
               decoding="async"

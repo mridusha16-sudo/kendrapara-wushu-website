@@ -28,9 +28,9 @@ import { getEvents } from '../client/src/services/eventsService.js'
 import { getFaqs } from '../client/src/services/faqsService.js'
 import { getGalleryAlbums } from '../client/src/services/galleryService.js'
 import { getLiveUpdates, getNews } from '../client/src/services/newsService.js'
-import { getSiteContent } from '../client/src/services/siteContentService.js'
 import { getSponsorsAndPartnerships } from '../client/src/services/sponsorsService.js'
 import { getVideos } from '../client/src/services/videosService.js'
+import { getTeachers } from '../client/src/services/teachersService.js'
 
 const recordLists = [
   demoNewsRecords,
@@ -197,7 +197,7 @@ test('default production services do not return fictional demo records', async (
     medals,
     sponsors,
     faqs,
-    site,
+    teachers,
   ] = await Promise.all([
     getNews(),
     getLiveUpdates(),
@@ -208,7 +208,7 @@ test('default production services do not return fictional demo records', async (
     getAchievements(),
     getSponsorsAndPartnerships(),
     getFaqs(),
-    getSiteContent(),
+    getTeachers(),
   ])
   const records = [
     ...news,
@@ -220,7 +220,7 @@ test('default production services do not return fictional demo records', async (
     ...medals,
     ...sponsors,
     ...faqs,
-    ...site.content.sections.teachers.records,
+    ...teachers,
   ]
 
   assert.equal(

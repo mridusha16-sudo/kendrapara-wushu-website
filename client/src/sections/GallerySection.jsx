@@ -6,6 +6,7 @@ import AsyncDataState from '../components/AsyncDataState.jsx'
 import SectionTitle from '../components/SectionTitle.jsx'
 import { useAsyncData } from '../hooks/useAsyncData.js'
 import { getGalleryAlbums } from '../services/galleryService.js'
+import { getImageUrl } from '../services/mediaService.js'
 import { limitRecords } from '../utils/records.js'
 
 export default function GallerySection({ content, displayLimit }) {
@@ -84,7 +85,7 @@ export default function GallerySection({ content, displayLimit }) {
               >
                 {album.coverImage ? (
                   <img
-                    src={album.coverImage}
+                    src={getImageUrl(album.coverImage)}
                     alt=""
                     loading="lazy"
                     decoding="async"
@@ -117,7 +118,7 @@ export default function GallerySection({ content, displayLimit }) {
               >
                 {subAlbum.coverImage ? (
                   <img
-                    src={subAlbum.coverImage}
+                    src={getImageUrl(subAlbum.coverImage)}
                     alt=""
                     loading="lazy"
                     decoding="async"
@@ -143,7 +144,7 @@ export default function GallerySection({ content, displayLimit }) {
           {photos.map((photo) => (
             <figure key={photo.id}>
               <img
-                src={photo.image}
+                src={getImageUrl(photo.image)}
                 alt={photo.caption}
                 loading="lazy"
                 decoding="async"

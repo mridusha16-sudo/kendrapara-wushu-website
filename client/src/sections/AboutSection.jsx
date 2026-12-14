@@ -1,5 +1,6 @@
 import './AboutSection.css'
 import SectionTitle from '../components/SectionTitle.jsx'
+import { getImageUrl } from '../services/mediaService.js'
 
 export default function AboutSection({ content }) {
   const copy = content.sections.about
@@ -24,7 +25,7 @@ export default function AboutSection({ content }) {
         </div>
         <figure className="about-story-visual">
           <img
-            src={copy.storyImage}
+            src={getImageUrl(copy.storyImage)}
             alt={copy.storyImageAlt}
             loading="lazy"
             decoding="async"

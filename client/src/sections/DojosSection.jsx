@@ -21,7 +21,7 @@ export default function DojosSection({ content }) {
       <div className="dojos-layout">
         <figure className="dojo-visual">
           <img
-            src={getImageUrl('/dojo-training.webp')}
+            src={getImageUrl(copy.image)}
             alt={copy.imageAlt}
             loading="lazy"
             decoding="async"
@@ -40,7 +40,7 @@ export default function DojosSection({ content }) {
               <article className="dojo-card" key={dojo.id}>
                 {dojo.image && (
                   <img
-                    src={dojo.image}
+                    src={getImageUrl(dojo.image)}
                     alt=""
                     loading="lazy"
                     decoding="async"

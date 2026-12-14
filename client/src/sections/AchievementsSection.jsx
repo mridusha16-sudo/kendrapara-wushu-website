@@ -31,7 +31,7 @@ export default function AchievementsSection({ content, displayLimit }) {
       {loading || error ? (
         <div className="achievement-empty-layout">
           <img
-            src={getImageUrl('/medal-ceremony.webp')}
+            src={getImageUrl(copy.image)}
             alt={copy.imageAlt}
             loading="lazy"
             decoding="async"
@@ -46,7 +46,7 @@ export default function AchievementsSection({ content, displayLimit }) {
       ) : medals.length === 0 ? (
         <div className="achievement-empty-layout">
           <img
-            src={getImageUrl('/medal-ceremony.webp')}
+            src={getImageUrl(copy.image)}
             alt={copy.imageAlt}
             loading="lazy"
             decoding="async"
@@ -89,7 +89,7 @@ function AchievementRecords({ medals, featuredMedals, copy }) {
               <article className="medal-card" key={medal.id}>
                 {medal.photo && (
                   <img
-                    src={medal.photo}
+                    src={getImageUrl(medal.photo)}
                     alt=""
                     loading="lazy"
                     decoding="async"

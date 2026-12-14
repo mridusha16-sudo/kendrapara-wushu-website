@@ -5,6 +5,7 @@ import DetailsDialog from '../components/DetailsDialog.jsx'
 import SectionTitle from '../components/SectionTitle.jsx'
 import { useAsyncData } from '../hooks/useAsyncData.js'
 import { getNews } from '../services/newsService.js'
+import { getImageUrl } from '../services/mediaService.js'
 import { formatDate } from '../utils/dateRanges.js'
 import { limitRecords } from '../utils/records.js'
 
@@ -33,14 +34,14 @@ export default function NewsSection({ content, displayLimit }) {
             <article className="news-card" key={item.id}>
               {item.coverImage && (
                 <img
-                  src={item.coverImage}
+                  src={getImageUrl(item.coverImage)}
                   alt=""
                   loading="lazy"
                   decoding="async"
                 />
               )}
               <span>
-                [
+                {[
                   item.category,
                   formatDate(item.publicationDate) || copy.datePending,
                 ]
@@ -60,7 +61,7 @@ export default function NewsSection({ content, displayLimit }) {
                   .filter(Boolean)
                   .join(' · ')}
                 title={item.headline}
-                image={item.coverImage}
+                image={getImageUrl(item.coverImage)}
                 imageAlt={item.headline}
                 description={item.fullContent || copy.articlePending}
               />

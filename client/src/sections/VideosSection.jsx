@@ -7,6 +7,7 @@ import DetailsDialog from '../components/DetailsDialog.jsx'
 import SectionTitle from '../components/SectionTitle.jsx'
 import { useAsyncData } from '../hooks/useAsyncData.js'
 import { getVideos } from '../services/videosService.js'
+import { getImageUrl } from '../services/mediaService.js'
 import { getYouTubeEmbedUrl, isSafeUrl, isYouTubeUrl } from '../utils/urls.js'
 
 export default function VideosSection({ content }) {
@@ -64,7 +65,7 @@ export default function VideosSection({ content }) {
               <article className="video-card" key={video.id}>
                 {video.thumbnail ? (
                   <img
-                    src={video.thumbnail}
+                    src={getImageUrl(video.thumbnail)}
                     alt=""
                     loading="lazy"
                     decoding="async"

@@ -4,6 +4,7 @@ import AsyncDataState from '../components/AsyncDataState.jsx'
 import DetailsDialog from '../components/DetailsDialog.jsx'
 import { useAsyncData } from '../hooks/useAsyncData.js'
 import { getSponsorsAndPartnerships } from '../services/sponsorsService.js'
+import { getImageUrl } from '../services/mediaService.js'
 import { limitRecords } from '../utils/records.js'
 import { isSafeUrl } from '../utils/urls.js'
 
@@ -37,7 +38,11 @@ export default function SponsorsSection({ content, displayLimit }) {
           {organisations.map((record) => (
             <article className="partner-item" key={record.id}>
               {record.logo && (
-                <img className="partner-logo" src={record.logo} alt="" />
+                <img
+                  className="partner-logo"
+                  src={getImageUrl(record.logo)}
+                  alt=""
+                />
               )}
               <h3>{record.name}</h3>
               <p>{record.description}</p>
@@ -46,7 +51,7 @@ export default function SponsorsSection({ content, displayLimit }) {
                 triggerClassName="partner-details-button"
                 closeLabel={content.detailsDialog.close}
                 title={record.name}
-                image={record.logo}
+                image={getImageUrl(record.logo)}
                 imageAlt={record.name}
                 description={record.description || copy.detailsPending}
                 actionUrl={

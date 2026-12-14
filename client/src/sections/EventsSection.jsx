@@ -23,7 +23,7 @@ export default function EventsSection({ content }) {
       />
       <div className="event-overview">
         <img
-          src={getImageUrl('/wushu-competition.webp')}
+          src={getImageUrl(copy.image)}
           alt={copy.imageAlt}
           loading="lazy"
           decoding="async"
@@ -41,7 +41,7 @@ export default function EventsSection({ content }) {
               <article className="event-record-card" key={event.id}>
                 {event.image && (
                   <img
-                    src={event.image}
+                    src={getImageUrl(event.image)}
                     alt=""
                     loading="lazy"
                     decoding="async"

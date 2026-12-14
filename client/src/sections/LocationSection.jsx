@@ -3,8 +3,6 @@ import SectionTitle from '../components/SectionTitle.jsx'
 
 export default function LocationSection({ content }) {
   const copy = content.sections.location
-  const mapsSearchUrl =
-    'https://www.google.com/maps/search/?api=1&query=Kendrapara+District+Wushu+Association'
 
   return (
     <section id="location" className="content-section location-section">
@@ -26,7 +24,7 @@ export default function LocationSection({ content }) {
           </p>
           <a
             className="location-directions"
-            href={mapsSearchUrl}
+            href={copy.directionsUrl}
             target="_blank"
             rel="noreferrer"
           >

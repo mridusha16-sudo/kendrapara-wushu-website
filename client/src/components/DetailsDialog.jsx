@@ -1,5 +1,6 @@
 import './DetailsDialog.css'
 import { useId, useRef, useState } from 'react'
+import { getImageUrl } from '../services/mediaService.js'
 import { getYouTubeEmbedUrl } from '../utils/urls.js'
 
 export default function DetailsDialog({
@@ -80,7 +81,11 @@ export default function DetailsDialog({
           {eyebrow && <span className="details-dialog-eyebrow">{eyebrow}</span>}
           <h2 id={titleId}>{title}</h2>
           {image && (
-            <img className="details-dialog-image" src={image} alt={imageAlt} />
+            <img
+              className="details-dialog-image"
+              src={getImageUrl(image)}
+              alt={imageAlt}
+            />
           )}
           {isOpen && safeVideoEmbedUrl && (
             <div className="details-dialog-video">
