@@ -2,10 +2,10 @@ import { generateToken } from '../utils/crypto.js'
 
 const sessions = new Map()
 
-export function createSession(userId) {
+export function createSession(userId, permissions = []) {
   const token = generateToken(32)
   const now = Date.now()
-  sessions.set(token, { userId, createdAt: now, lastActive: now })
+  sessions.set(token, { userId, permissions, createdAt: now, lastActive: now })
   return token
 }
 
@@ -19,7 +19,7 @@ export async function getSession(token) {
     return null
   }
   s.lastActive = Date.now()
-  return s
+  return { userId: s.userId, permissions: s.permissions, sessionId: token }
 }
 
 export function destroySession(token) {
@@ -40,7 +40,11 @@ export function requireAuth(req, res, next) {
         res.status(401).json({ error: 'Authentication required.' })
         return
       }
-      req.auth = { userId: s.userId, sessionId: token }
+      req.auth = {
+        userId: s.userId,
+        permissions: s.permissions,
+        sessionId: token,
+      }
       next()
     })
     .catch(() => {

@@ -15,10 +15,28 @@ import {
   requireAuth,
   getSession,
 } from '../middleware/auth.js'
-import { writeAuditEvent } from '../services/auditService.js'
+import { requirePermission } from '../middleware/permissions.js'
 
 const users = new Map()
 const resetTokens = new Map()
+const roles = new Map()
+
+roles.set('platform-admin', {
+  name: 'platform-admin',
+  permissions: [
+    'platform.settings',
+    'users.manage',
+    'roles.manage',
+    'content.manage',
+    'media.manage',
+    'messages.manage',
+    'audit.view',
+  ],
+})
+
+export function getRolePermissions(roleName) {
+  return roles.get(roleName)?.permissions || []
+}
 
 export function seedPlatformAdmin(email, password) {
   if (!email || !password) return
@@ -64,7 +82,7 @@ router.post('/login', loginLimiter, async (req, res) => {
       return
     }
   }
-  const token = createSession(user.email)
+  const token = createSession(user.email, getRolePermissions(user.role))
   res.cookie('session', token, { httpOnly: true, sameSite: 'strict' })
   res.json({ ok: true })
 })
@@ -195,5 +213,68 @@ router.post('/mfa/verify', requireAuth, async (req, res) => {
   res.json({ ok: true })
 })
 
-export { users, resetTokens }
+router.get(
+  '/users',
+  requireAuth,
+  requirePermission('users.manage'),
+  async (req, res) => {
+    const list = [...users.values()].map((u) => ({
+      email: u.email,
+      role: u.role,
+    }))
+    res.json({ items: list })
+  },
+)
+
+router.post(
+  '/users',
+  requireAuth,
+  requirePermission('users.manage'),
+  async (req, res) => {
+    const email = String(req.body?.email || '')
+      .trim()
+      .toLowerCase()
+    const password = String(req.body?.password || '')
+    const role = String(req.body?.role || 'association-admin')
+    if (!email || password.length < 12) {
+      res
+        .status(400)
+        .json({ error: 'Valid email and 12+ char password required.' })
+      return
+    }
+    if (users.has(email)) {
+      res.status(409).json({ error: 'User already exists.' })
+      return
+    }
+    if (isCommonPassword(password)) {
+      res.status(400).json({ error: 'Password too common.' })
+      return
+    }
+    users.set(email, {
+      email,
+      passwordHash: hashPassword(password),
+      role,
+      mfaEnabled: false,
+    })
+    await writeAuditEvent({
+      actor: req.auth.userId,
+      action: 'user.created',
+      targetType: 'user',
+      targetId: email,
+      outcome: 'success',
+    })
+    res.status(201).json({ email, role })
+  },
+)
+
+router.get(
+  '/roles',
+  requireAuth,
+  requirePermission('roles.manage'),
+  async (req, res) => {
+    res.json({ items: [...roles.values()] })
+  },
+)
+
+export { users, resetTokens, roles }
 export default router
