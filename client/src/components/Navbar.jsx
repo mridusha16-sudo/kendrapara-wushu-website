@@ -1,8 +1,9 @@
 import './Navbar.css'
 import { useEffect, useRef, useState } from 'react'
+import { readSetting, saveSetting } from '../utils/storage.js'
 
 function getInitialTheme() {
-  const saved = window.localStorage.getItem('theme')
+  const saved = readSetting('theme')
   if (saved === 'dark' || saved === 'light') return saved === 'dark'
   return window.matchMedia('(prefers-color-scheme: dark)').matches
 }
@@ -45,7 +46,7 @@ export default function Navbar({ content, navigation }) {
   useEffect(() => {
     const media = window.matchMedia('(prefers-color-scheme: dark)')
     function handleSystemTheme(event) {
-      if (!window.localStorage.getItem('theme')) {
+      if (!readSetting('theme')) {
         setDark(event.matches)
       }
     }
@@ -61,7 +62,7 @@ export default function Navbar({ content, navigation }) {
   function toggleTheme() {
     setDark((current) => {
       const next = !current
-      window.localStorage.setItem('theme', next ? 'dark' : 'light')
+      saveSetting('theme', next ? 'dark' : 'light')
       return next
     })
   }
