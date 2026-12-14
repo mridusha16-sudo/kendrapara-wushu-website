@@ -1,6 +1,7 @@
 import cors from 'cors'
 import express from 'express'
 import healthRouter from './routes/health.js'
+import authRouter from './routes/auth.js'
 import {
   securityHeaders,
   notFoundHandler,
@@ -18,6 +19,16 @@ export function createApp(environment = process.env) {
     }),
   )
   app.use(express.json({ limit: '100kb' }))
+  app.use((req, res, next) => {
+    const cookieHeader = req.headers.cookie || ''
+    req.cookies = {}
+    for (const part of cookieHeader.split(';')) {
+      const [name, ...rest] = part.trim().split('=')
+      if (name) req.cookies[name] = decodeURIComponent(rest.join('='))
+    }
+    next()
+  })
+  app.use('/api/auth', authRouter)
   app.use('/api/health', healthRouter)
   app.use(notFoundHandler)
   app.use(errorHandler)
