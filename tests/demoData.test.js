@@ -18,6 +18,7 @@ import { getLiveUpdateItems } from '../client/src/utils/liveUpdates.js'
 import { getMedalSummary } from '../client/src/utils/medalSummary.js'
 import { orderedRecords } from '../client/src/utils/records.js'
 import { getEventDaysInMonth } from '../client/src/utils/dateRanges.js'
+import { isYouTubeUrl } from '../client/src/utils/urls.js'
 import { getAchievements } from '../client/src/services/achievementsService.js'
 import { getDojos } from '../client/src/services/dojosService.js'
 import { getEvents } from '../client/src/services/eventsService.js'
@@ -79,7 +80,11 @@ test('demo records are explicitly fictional and exercise very long titles', () =
 
   assert.match(demoText, /DEMO ONLY|Demo /)
   assert.ok(demoNewsRecords[0].headline.length > 120)
-  assert.match(demoVideoRecords[0].videoUrl, /^https:\/\/example\.com\//)
+})
+
+test('one demo video uses a valid public Wushu YouTube URL', () => {
+  assert.equal(isYouTubeUrl(demoVideoRecords[0].videoUrl), true)
+  assert.match(demoVideoRecords[0].title, /^DEMO ONLY:/)
 })
 
 test('demo calendar data produces highlighted days in the expected month', () => {

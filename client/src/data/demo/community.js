@@ -6,7 +6,7 @@ export const demoVideoRecords = [
     title: 'DEMO ONLY: Sample Taolu demonstration',
     description: 'Fictional video description for modal testing.',
     thumbnail: demoImage,
-    videoUrl: 'https://example.com/demo-video-one',
+    videoUrl: 'https://www.youtube.com/watch?v=buUWgbMFEug',
     category: 'Taolu',
     displayOrder: 1,
     visible: true,
