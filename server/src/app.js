@@ -2,6 +2,7 @@ import cors from 'cors'
 import express from 'express'
 import healthRouter from './routes/health.js'
 import authRouter from './routes/auth.js'
+import { createContentRouter } from './routes/content.js'
 import {
   securityHeaders,
   notFoundHandler,
@@ -29,6 +30,7 @@ export function createApp(environment = process.env) {
     next()
   })
   app.use('/api/auth', authRouter)
+  app.use('/api/content', createContentRouter())
   app.use('/api/health', healthRouter)
   app.use(notFoundHandler)
   app.use(errorHandler)
