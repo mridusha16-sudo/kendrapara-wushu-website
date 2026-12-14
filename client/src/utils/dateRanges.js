@@ -18,6 +18,16 @@ export function parseDateString(value) {
   return new Date(year, month - 1, day)
 }
 
+export function formatDate(value, locale) {
+  if (!isValidDateString(value)) return ''
+
+  return new Intl.DateTimeFormat(locale, {
+    day: 'numeric',
+    month: 'short',
+    year: 'numeric',
+  }).format(parseDateString(value))
+}
+
 export function formatDateRange(startDate, endDate, locale) {
   if (!isValidDateString(startDate)) return ''
   if (endDate && isValidDateString(endDate) && endDate !== startDate) {
@@ -31,11 +41,7 @@ export function formatDateRange(startDate, endDate, locale) {
     return `${formatter.format(start)} – ${formatter.format(end)}`
   }
 
-  return new Intl.DateTimeFormat(locale, {
-    day: 'numeric',
-    month: 'short',
-    year: 'numeric',
-  }).format(parseDateString(startDate))
+  return formatDate(startDate, locale)
 }
 
 export function eventOverlapsMonth(event, year, month) {

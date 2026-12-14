@@ -122,6 +122,7 @@ export const siteContent = {
       description:
         'Association event information will appear here once verified.',
       imageAlt: 'Wushu competition',
+      datePending: 'Date pending confirmation',
       emptyTitle: 'No verified events are published.',
       emptyDescription:
         'Event names, dates, locations and programme details will appear here when confirmed.',
@@ -161,6 +162,7 @@ export const siteContent = {
       emptyDescription:
         'News articles will appear here after association-approved content is available.',
       readUpdate: 'Read update',
+      datePending: 'Date pending confirmation',
       articlePending: 'Full article content is pending publication.',
     },
     liveUpdates: {

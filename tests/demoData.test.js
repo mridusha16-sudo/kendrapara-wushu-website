@@ -17,7 +17,10 @@ import { getCalendarDays } from '../client/src/utils/calendarDays.js'
 import { getLiveUpdateItems } from '../client/src/utils/liveUpdates.js'
 import { getMedalSummary } from '../client/src/utils/medalSummary.js'
 import { orderedRecords } from '../client/src/utils/records.js'
-import { getEventDaysInMonth } from '../client/src/utils/dateRanges.js'
+import {
+  formatDateRange,
+  getEventDaysInMonth,
+} from '../client/src/utils/dateRanges.js'
 import { isYouTubeUrl } from '../client/src/utils/urls.js'
 import { getAchievements } from '../client/src/services/achievementsService.js'
 import { getDojos } from '../client/src/services/dojosService.js'
@@ -98,6 +101,15 @@ test('demo calendar data produces highlighted days in the expected month', () =>
     overlappingDays.filter((day) => calendarDays.includes(day)),
     [13, 19, 20, 21],
   )
+})
+
+test('every demo event has a formatted start date for its card', () => {
+  for (const event of demoEventRecords.filter((record) => record.visible)) {
+    assert.notEqual(
+      formatDateRange(event.startDate, event.endDate, 'en-US'),
+      '',
+    )
+  }
 })
 
 test('demo medal counting excludes hidden records', () => {

@@ -5,6 +5,7 @@ import DetailsDialog from '../components/DetailsDialog.jsx'
 import SectionTitle from '../components/SectionTitle.jsx'
 import { useAsyncData } from '../hooks/useAsyncData.js'
 import { getNews } from '../services/newsService.js'
+import { formatDate } from '../utils/dateRanges.js'
 import { limitRecords } from '../utils/records.js'
 
 export default function NewsSection({ content, displayLimit }) {
@@ -39,7 +40,10 @@ export default function NewsSection({ content, displayLimit }) {
                 />
               )}
               <span>
-                {[item.category, item.publicationDate]
+                [
+                  item.category,
+                  formatDate(item.publicationDate) || copy.datePending,
+                ]
                   .filter(Boolean)
                   .join(' · ')}
               </span>
@@ -49,7 +53,10 @@ export default function NewsSection({ content, displayLimit }) {
                 triggerLabel={copy.readUpdate}
                 triggerClassName="news-read-button"
                 closeLabel={content.detailsDialog.close}
-                eyebrow={[item.category, item.publicationDate]
+                eyebrow={[
+                  item.category,
+                  formatDate(item.publicationDate) || copy.datePending,
+                ]
                   .filter(Boolean)
                   .join(' · ')}
                 title={item.headline}
