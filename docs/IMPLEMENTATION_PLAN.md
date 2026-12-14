@@ -2,7 +2,8 @@
 
 ## Phase 6: Project setup and quality gates
 
-**Status: implemented locally; commit and CI review pending**
+**Status: implemented on the feature branch; local CI passed; GitHub PR/CI
+review pending**
 
 - Preserve the existing client/server split and the current visitor UI.
 - Establish persistent repository rules, current project documentation,
@@ -14,8 +15,8 @@
 
 ## Milestone 1: Visitor-facing website
 
-**Status: implemented locally; content remains subject to association
-verification**
+**Status: implemented on the feature branch; local CI passed; content remains
+subject to association verification**
 
 - Deliver the responsive, hash-linked visitor experience: Home, About,
   Disciplines, Training, Gallery, Videos, News and Live Updates, Events,

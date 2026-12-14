@@ -6,9 +6,9 @@ import {
   isYouTubeUrl,
 } from '../client/src/utils/urls.js'
 
-test('isSafeUrl accepts absolute HTTP(S) URLs without credentials', () => {
+test('isSafeUrl accepts absolute HTTPS URLs without credentials', () => {
   assert.equal(isSafeUrl('https://example.org/article'), true)
-  assert.equal(isSafeUrl('http://example.org/article'), true)
+  assert.equal(isSafeUrl('http://example.org/article'), false)
   assert.equal(isSafeUrl('https://user:pass@example.org/article'), false)
 })
 

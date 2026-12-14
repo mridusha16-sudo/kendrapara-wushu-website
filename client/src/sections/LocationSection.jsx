@@ -1,8 +1,15 @@
 import './LocationSection.css'
+import { useState } from 'react'
 import SectionTitle from '../components/SectionTitle.jsx'
+import { isSafeUrl } from '../utils/urls.js'
 
 export default function LocationSection({ content }) {
   const copy = content.sections.location
+  const [mapOpen, setMapOpen] = useState(false)
+  const safeMapEmbedUrl = isSafeUrl(copy.mapEmbedUrl) ? copy.mapEmbedUrl : null
+  const safeDirectionsUrl = isSafeUrl(copy.directionsUrl)
+    ? copy.directionsUrl
+    : '#'
 
   return (
     <section id="location" className="content-section location-section">
@@ -13,9 +20,35 @@ export default function LocationSection({ content }) {
       />
       <div className="location-layout">
         <div className="location-map-placeholder" role="status">
-          <span className="location-map-kicker">{copy.mapKicker}</span>
-          <h3>{copy.mapTitle}</h3>
-          <p>{copy.mapDescription}</p>
+          {safeMapEmbedUrl && mapOpen ? (
+            <iframe
+              title={copy.mapTitle || 'Association Location Map'}
+              src={safeMapEmbedUrl}
+              loading="lazy"
+              referrerPolicy="no-referrer-when-downgrade"
+              style={{
+                width: '100%',
+                minHeight: '260px',
+                border: 0,
+                borderRadius: '0.75rem',
+              }}
+            />
+          ) : (
+            <>
+              <span className="location-map-kicker">{copy.mapKicker}</span>
+              <h3>{copy.mapTitle}</h3>
+              <p>{copy.mapDescription}</p>
+              {safeMapEmbedUrl && (
+                <button
+                  type="button"
+                  className="outline-button"
+                  onClick={() => setMapOpen(true)}
+                >
+                  Open interactive map
+                </button>
+              )}
+            </>
+          )}
         </div>
         <aside className="location-details">
           <h3>{copy.addressTitle}</h3>
@@ -24,7 +57,7 @@ export default function LocationSection({ content }) {
           </p>
           <a
             className="location-directions"
-            href={copy.directionsUrl}
+            href={safeDirectionsUrl}
             target="_blank"
             rel="noreferrer"
           >

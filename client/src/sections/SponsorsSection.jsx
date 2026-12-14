@@ -50,6 +50,7 @@ export default function SponsorsSection({ content, displayLimit }) {
                 triggerLabel={copy.viewDetails}
                 triggerClassName="partner-details-button"
                 closeLabel={content.detailsDialog.close}
+                eyebrow={record.category}
                 title={record.name}
                 image={getImageUrl(record.logo)}
                 imageAlt={record.name}

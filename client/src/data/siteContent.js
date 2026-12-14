@@ -163,7 +163,7 @@ export const siteContent = {
       eyebrow: 'LIVE UPDATES',
       title: 'Stay up to date.',
       description:
-        'Published updates will appear here when a display source is configured.',
+        'Published updates automatically use the configured display source.',
     },
     achievements: {
       eyebrow: 'OUR PRIDE',
@@ -280,6 +280,8 @@ export const siteContent = {
     loadingTitle: 'Loading content...',
     loadingDescription: 'Please wait while this content loads.',
     errorTitle: 'Unable to load content.',
+    errorDescription:
+      'This content is temporarily unavailable. Please try again.',
     retry: 'Retry',
   },
   ticker: {
@@ -287,6 +289,7 @@ export const siteContent = {
     liveLabel: 'LIVE UPDATES',
     loading: 'Loading updates...',
     empty: 'No verified updates are available to display.',
+    error: 'Updates are temporarily unavailable. Please try again.',
     retry: 'Retry',
     pause: 'Pause',
     resume: 'Resume',
