@@ -27,8 +27,17 @@ import DemoDataBadge from './components/DemoDataBadge.jsx'
 import Footer from './components/Footer.jsx'
 import Navbar from './components/Navbar.jsx'
 import { isDemoMode } from './services/dataMode.js'
+import AdminApp from './admin/AdminApp.jsx'
 
 function App() {
+  return window.location.pathname.startsWith('/admin') ? (
+    <AdminApp />
+  ) : (
+    <VisitorApp />
+  )
+}
+
+function VisitorApp() {
   const {
     data: site,
     error,

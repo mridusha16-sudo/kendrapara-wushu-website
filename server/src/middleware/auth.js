@@ -1,35 +1,63 @@
-import { generateToken } from '../utils/crypto.js'
+import { generateToken, hashToken } from '../utils/crypto.js'
+import { SessionModel, UserModel } from '../models/userRoleModel.js'
+import { getEffectivePermissions } from '../services/rolePermissionService.js'
+import {
+  requiresMfa,
+  SESSION_ABSOLUTE_MS,
+  SESSION_IDLE_MS,
+} from '../utils/authPolicy.js'
 
-const sessions = new Map()
-
-export function createSession(userId, permissions = []) {
+export async function createSession(userId, permissions = []) {
   const token = generateToken(32)
   const now = Date.now()
-  sessions.set(token, { userId, permissions, createdAt: now, lastActive: now })
+  await SessionModel.create({
+    tokenHash: hashToken(token),
+    userId: String(userId),
+    permissions,
+    createdAt: new Date(now),
+    lastActive: new Date(now),
+    expiresAt: new Date(now + SESSION_ABSOLUTE_MS),
+  })
   return token
 }
 
 export async function getSession(token) {
-  const s = sessions.get(token)
+  if (!token) return null
+  const now = Date.now()
+  const s = await SessionModel.findOne({
+    tokenHash: hashToken(token),
+    purpose: 'session',
+    expiresAt: { $gt: new Date(now) },
+  })
   if (!s) return null
-  const idle = Date.now() - s.lastActive
-  const absolute = Date.now() - s.createdAt
-  if (idle > 10 * 60 * 1000 || absolute > 8 * 60 * 60 * 1000) {
-    sessions.delete(token)
+  const user = await UserModel.findById(s.userId)
+  if (!user?.enabled || (requiresMfa(user) && !user.mfaEnabled)) {
+    await SessionModel.deleteOne({ _id: s._id })
     return null
   }
-  s.lastActive = Date.now()
-  return { userId: s.userId, permissions: s.permissions, sessionId: token }
-}
-
-export function destroySession(token) {
-  sessions.delete(token)
-}
-
-export function destroyUserSessions(userId) {
-  for (const [token, s] of sessions) {
-    if (s.userId === userId) sessions.delete(token)
+  if (now - s.lastActive.getTime() >= SESSION_IDLE_MS) {
+    await SessionModel.deleteOne({ _id: s._id })
+    return null
   }
+  s.permissions = await getEffectivePermissions(user)
+  s.lastActive = new Date(now)
+  await s.save()
+  return {
+    userId: s.userId,
+    permissions: s.permissions,
+    sessionId: token,
+    role: user.role,
+    roles: user.roles?.length ? user.roles : [user.role],
+  }
+}
+
+export async function destroySession(token) {
+  if (!token) return
+  await SessionModel.deleteOne({ tokenHash: hashToken(token) })
+}
+
+export async function destroyUserSessions(userId) {
+  await SessionModel.deleteMany({ userId: String(userId) })
 }
 
 export function requireAuth(req, res, next) {
@@ -44,11 +72,16 @@ export function requireAuth(req, res, next) {
         userId: s.userId,
         permissions: s.permissions,
         sessionId: token,
+        role: s.role,
+        roles: s.roles,
       }
       next()
     })
-    .catch(() => {
-      res.status(401).json({ error: 'Authentication required.' })
+    .catch((error) => {
+      console.error('Session validation failed:', error?.name || 'Error')
+      res.status(503).json({
+        error: 'Unable to verify your session. Please try again later.',
+      })
     })
 }
 

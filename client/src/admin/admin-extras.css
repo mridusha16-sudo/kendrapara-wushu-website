@@ -1,0 +1,152 @@
+.admin-loading-state,
+.admin-empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 4rem 1rem;
+  text-align: center;
+}
+
+.admin-empty-icon {
+  margin-bottom: 1rem;
+  opacity: 0.5;
+}
+
+.admin-empty-title {
+  margin: 0 0 0.5rem 0;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--section-title-color);
+}
+
+.admin-empty-desc {
+  margin: 0 0 1.5rem 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.admin-empty-action {
+  padding: 0.7rem 1.5rem;
+}
+
+.admin-skeleton-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.admin-skeleton-line {
+  height: 1rem;
+  border-radius: 0.25rem;
+  background: linear-gradient(
+    90deg,
+    var(--section-background) 25%,
+    rgb(128 128 128 / 12%) 50%,
+    var(--section-background) 75%
+  );
+  background-size: 200% 100%;
+  animation: adminSkeletonPulse 1.5s infinite;
+}
+
+.admin-skeleton-line:nth-child(2) {
+  width: 70%;
+}
+
+@keyframes adminSkeletonPulse {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+.admin-notifications {
+  position: fixed;
+  top: 1.5rem;
+  right: 1.5rem;
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  pointer-events: none;
+}
+
+.admin-notification {
+  pointer-events: auto;
+  padding: 1rem 1.25rem;
+  border-radius: 0.5rem;
+  font-size: 0.9rem;
+  font-weight: 500;
+  min-width: 300px;
+  max-width: 450px;
+  box-shadow: 0 0.5rem 1.5rem rgb(0 0 0 / 15%);
+  animation: adminSlideIn 0.2s ease;
+}
+
+.admin-notification-info {
+  background: var(--navy);
+  color: var(--white);
+  border: 1px solid rgb(255 255 255 / 20%);
+}
+
+.admin-notification-success {
+  background: rgb(34 139 34);
+  color: var(--white);
+  border: 1px solid rgb(255 255 255 / 20%);
+}
+
+.admin-notification-error {
+  background: rgb(163 41 41);
+  color: var(--white);
+  border: 1px solid rgb(255 255 255 / 20%);
+}
+
+.admin-notification-dismiss {
+  background: transparent;
+  border: 0;
+  color: inherit;
+  opacity: 0.7;
+  cursor: pointer;
+  font-size: 1.5rem;
+  line-height: 1;
+  padding: 0;
+  margin-left: 0.5rem;
+}
+
+.admin-notification-dismiss:hover {
+  opacity: 1;
+}
+
+@keyframes adminSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.admin-confirm-message {
+  margin: 0 0 1.5rem 0;
+  color: var(--page-text);
+  font-size: 0.95rem;
+}
+
+.admin-empty {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.admin-note {
+  margin: 0 0 1.5rem 0;
+  padding: 0.85rem 1.25rem;
+  border-radius: 0.5rem;
+  background: rgb(128 128 128 / 8%);
+  color: var(--muted);
+  font-size: 0.85rem;
+}

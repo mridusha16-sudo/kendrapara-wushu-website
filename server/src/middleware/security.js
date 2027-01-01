@@ -13,12 +13,25 @@ export function notFoundHandler(req, res) {
   res.status(404).json({ error: 'Not found.' })
 }
 
-export function errorHandler(error, req, res, next) {
+export function errorHandler(error, req, res, _next) {
   if (error?.type === 'entity.too.large') {
-    res.status(413).json({ error: 'Request body exceeds 100 KB.' })
+    const upload = req.path.startsWith('/api/admin/media/')
+    res.status(413).json({
+      error: upload
+        ? 'Image must be no larger than 5 MB.'
+        : 'Request body exceeds 100 KB.',
+    })
     return
   }
-  console.error('Unhandled server error:', error?.message || error)
+  if (error?.type === 'entity.parse.failed') {
+    res.status(400).json({ error: 'The request body is not valid JSON.' })
+    return
+  }
+  if (error?.name === 'CastError') {
+    res.status(400).json({ error: 'Invalid record identifier or value.' })
+    return
+  }
+  console.error('Unhandled server error:', error?.name || 'Error')
   res
     .status(500)
     .json({ error: 'Something went wrong. Please try again later.' })

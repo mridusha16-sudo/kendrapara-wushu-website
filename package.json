@@ -11,6 +11,7 @@
     "lint": "npm --prefix client exec -- oxlint --config client/.oxlintrc.json client/src server/src",
     "check:size": "node scripts/check-file-size.mjs",
     "test": "node --test",
+    "verify:admin": "node scripts/verify-admin-browser.mjs",
     "build": "npm --prefix client run build",
     "ci": "npm run format:check && npm run check:size && npm run lint && npm test && npm run build"
   }

@@ -1,0 +1,223 @@
+.admin-dashboard-loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 4rem 1rem;
+  text-align: center;
+}
+
+.admin-dashboard-subtitle {
+  margin: 0;
+  font-size: 0.95rem;
+  color: var(--section-description-color);
+}
+
+.admin-stat-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+.admin-stat-card {
+  padding: 1.25rem;
+  border-radius: 0.6rem;
+  background: var(--section-background);
+  border: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.admin-stat-card.admin-stat-total {
+  background: var(--navy);
+  color: var(--white);
+  border-color: var(--navy);
+}
+
+.admin-stat-value {
+  font-size: 1.75rem;
+  font-weight: 800;
+  color: inherit;
+}
+
+.admin-stat-card.admin-stat-total .admin-stat-value {
+  color: var(--white);
+}
+
+.admin-stat-label {
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--muted);
+}
+
+.admin-stat-card.admin-stat-total .admin-stat-label {
+  color: rgb(255 255 255 / 70%);
+}
+
+.admin-stat-desc {
+  font-size: 0.75rem;
+  color: var(--muted);
+  margin-top: auto;
+}
+
+.admin-stat-card.admin-stat-total .admin-stat-desc {
+  color: rgb(255 255 255 / 50%);
+}
+
+.admin-stat-icon {
+  width: 16px;
+  height: 16px;
+  margin-bottom: 0.25rem;
+}
+
+.admin-dashboard-body {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 2rem;
+  margin-bottom: 2rem;
+}
+
+.admin-dashboard-column {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.admin-dashboard-column h2 {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 800;
+  color: var(--section-title-color);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.admin-recent-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.admin-recent-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.5rem;
+  padding: 0.6rem 0.9rem;
+  border-radius: 0.45rem;
+  background: rgb(128 128 128 / 6%);
+  font-size: 0.85rem;
+}
+
+.admin-recent-source {
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--section-kicker-color);
+}
+
+.admin-recent-title {
+  color: var(--page-text);
+  font-weight: 500;
+}
+
+.admin-dashboard-enquiries {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.admin-enquiry-stats {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.admin-enquiry-card {
+  padding: 1rem;
+  border-radius: 0.5rem;
+  background: var(--section-background);
+  border: 1px solid var(--border);
+}
+
+.admin-enquiry-value {
+  font-size: 1.75rem;
+  font-weight: 800;
+  color: var(--section-title-color);
+}
+
+.admin-enquiry-label {
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--muted);
+}
+
+.admin-desc {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+.admin-dashboard-actions {
+  margin-bottom: 1rem;
+}
+
+.admin-action-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 0.75rem;
+}
+
+.admin-dashboard-section-title {
+  margin: 0 0 1rem 0;
+  font-size: 1rem;
+  font-weight: 800;
+  color: var(--section-title-color);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.admin-action-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 1rem;
+  border: 1px solid var(--border);
+  border-radius: 0.5rem;
+  background: var(--section-background);
+  color: var(--page-text);
+  text-decoration: none;
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-align: center;
+}
+
+.admin-action-card:hover {
+  background: var(--navy);
+  color: var(--white);
+  border-color: var(--navy);
+}
+
+.admin-action-icon {
+  width: 16px;
+  height: 16px;
+}
+
+.admin-action-label {
+  margin-top: 0.25rem;
+}
+
+.admin-message-error {
+  background: rgb(163 41 41 / 10%);
+  border: 1px solid rgb(163 41 41 / 30%);
+  color: rgb(163 41 41);
+}

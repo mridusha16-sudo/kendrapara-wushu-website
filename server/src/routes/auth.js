@@ -1,280 +1,234 @@
 import express from 'express'
-import { createRateLimiter } from '../middleware/auth.js'
 import {
-  hashPassword,
-  verifyPassword,
-  generateToken,
-  isCommonPassword,
-  generateTotpSecret,
-  verifyTotp,
-} from '../utils/crypto.js'
-import {
+  createRateLimiter,
   createSession,
   destroySession,
   destroyUserSessions,
   requireAuth,
-  getSession,
 } from '../middleware/auth.js'
-import { requirePermission } from '../middleware/permissions.js'
+import { createAuthAdminRouter } from './authAdmin.js'
+import { createMfaRecoveryRouter } from './mfaRecoveryRouter.js'
+import { createMfaRouter, verifyStoredTotp } from './mfaRoutes.js'
+import { createPasswordRecoveryRouter } from './passwordRecovery.js'
+import {
+  PasswordResetTokenModel,
+  SessionModel,
+  UserModel,
+} from '../models/userRoleModel.js'
+import { writeAuditEvent } from '../services/auditService.js'
+import {
+  clearAttempts,
+  releaseAttempt,
+  reserveAttempt,
+  sendFailure,
+} from '../services/loginAttempts.js'
+import { getEffectivePermissions } from '../services/rolePermissionService.js'
+import {
+  decryptSecret,
+  generateToken,
+  hashPassword,
+  hashToken,
+  isCommonPassword,
+  verifyPassword,
+} from '../utils/crypto.js'
+import { verifyTicket } from '../utils/mfaTicket.js'
+import {
+  getLoginDecision,
+  isLoginLocked,
+  LOGIN_FAILURE_LIMIT,
+  requiresMfa,
+  RESET_TOKEN_TTL_MS,
+  SESSION_ABSOLUTE_MS,
+} from '../utils/authPolicy.js'
+export function createAuthRouter() {
+  const router = express.Router()
+  const loginLimiter = createRateLimiter({ windowMs: 10 * 60 * 1000, max: 30 })
+  const totpLimiter = createRateLimiter({ windowMs: 10 * 60 * 1000, max: 5 })
+  const genericLoginError = 'Invalid email or password.'
 
-const users = new Map()
-const resetTokens = new Map()
-const roles = new Map()
-
-roles.set('platform-admin', {
-  name: 'platform-admin',
-  permissions: [
-    'platform.settings',
-    'users.manage',
-    'roles.manage',
-    'content.manage',
-    'media.manage',
-    'messages.manage',
-    'audit.view',
-  ],
-})
-
-export function getRolePermissions(roleName) {
-  return roles.get(roleName)?.permissions || []
-}
-
-export function seedPlatformAdmin(email, password) {
-  if (!email || !password) return
-  if (users.has(email)) return
-  users.set(email, {
-    email,
-    passwordHash: hashPassword(password),
-    role: 'platform-admin',
-    mfaEnabled: false,
-  })
-}
-
-const loginLimiter = createRateLimiter({ windowMs: 10 * 60 * 1000, max: 5 })
-
-const router = express.Router()
-
-router.post('/login', loginLimiter, async (req, res) => {
-  const email = String(req.body?.email || '')
-    .trim()
-    .toLowerCase()
-  const password = String(req.body?.password || '')
-  const user = users.get(email)
-  if (!user || !verifyPassword(password, user.passwordHash)) {
-    await writeAuditEvent({
-      actor: email || 'unknown',
-      action: 'login.failed',
-      outcome: 'failure',
-      metadata: { reason: 'invalid-credentials' },
-    })
-    res.status(401).json({ error: 'Invalid email or password.' })
-    return
-  }
-  if (user.mfaEnabled) {
-    const code = String(req.body?.totpCode || '')
-    if (!verifyTotp(user.totpSecret, code)) {
-      await writeAuditEvent({
-        actor: email,
-        action: 'login.failed',
-        outcome: 'failure',
-        metadata: { reason: 'invalid-mfa' },
-      })
-      res.status(401).json({ error: 'Invalid multi-factor code.' })
-      return
-    }
-  }
-  const token = createSession(user.email, getRolePermissions(user.role))
-  res.cookie('session', token, { httpOnly: true, sameSite: 'strict' })
-  res.json({ ok: true })
-})
-
-router.post('/logout', requireAuth, async (req, res) => {
-  destroySession(req.auth.sessionId)
-  res.clearCookie('session')
-  res.json({ ok: true })
-})
-
-router.get('/me', requireAuth, async (req, res) => {
-  const user = users.get(req.auth.userId)
-  if (!user) {
-    res.status(401).json({ error: 'Authentication required.' })
-    return
-  }
-  res.json({ email: user.email, role: user.role })
-})
-
-router.post('/change-password', requireAuth, async (req, res) => {
-  const user = users.get(req.auth.userId)
-  if (!user) {
-    res.status(401).json({ error: 'Authentication required.' })
-    return
-  }
-  const current = String(req.body?.currentPassword || '')
-  const next = String(req.body?.newPassword || '')
-  if (!verifyPassword(current, user.passwordHash)) {
-    res.status(400).json({ error: 'Current password is incorrect.' })
-    return
-  }
-  if (next.length < 12) {
-    res.status(400).json({ error: 'Password must be at least 12 characters.' })
-    return
-  }
-  if (isCommonPassword(next)) {
-    res.status(400).json({
-      error: 'This password is too common. Choose a stronger password.',
-    })
-    return
-  }
-  user.passwordHash = hashPassword(next)
-  destroyUserSessions(user.email)
-  await writeAuditEvent({
-    actor: user.email,
-    action: 'password.changed',
-    outcome: 'success',
-  })
-  res.json({ ok: true })
-})
-
-router.post('/request-reset', async (req, res) => {
-  const email = String(req.body?.email || '')
-    .trim()
-    .toLowerCase()
-  const user = users.get(email)
-  if (user) {
+  async function createSetupChallenge(user) {
     const token = generateToken(32)
-    resetTokens.set(token, { email, expiresAt: Date.now() + 10 * 60 * 1000 })
-  }
-  res.json({ ok: true })
-})
-
-router.post('/reset-password', async (req, res) => {
-  const token = String(req.body?.token || '')
-  const entry = resetTokens.get(token)
-  if (!entry || entry.expiresAt < Date.now()) {
-    res.status(400).json({ error: 'Invalid or expired reset link.' })
-    return
-  }
-  const next = String(req.body?.newPassword || '')
-  if (next.length < 12) {
-    res.status(400).json({ error: 'Password must be at least 12 characters.' })
-    return
-  }
-  if (isCommonPassword(next)) {
-    res.status(400).json({
-      error: 'This password is too common. Choose a stronger password.',
+    const now = Date.now()
+    await SessionModel.create({
+      tokenHash: hashToken(token),
+      userId: String(user._id),
+      permissions: [],
+      createdAt: new Date(now),
+      lastActive: new Date(now),
+      expiresAt: new Date(now + RESET_TOKEN_TTL_MS),
+      purpose: 'mfa-setup',
     })
-    return
+    return token
   }
-  const user = users.get(entry.email)
-  if (!user) {
-    res.status(400).json({ error: 'Invalid or expired reset link.' })
-    return
-  }
-  user.passwordHash = hashPassword(next)
-  resetTokens.delete(token)
-  destroyUserSessions(user.email)
-  await writeAuditEvent({
-    actor: user.email,
-    action: 'password.reset',
-    outcome: 'success',
-  })
-  res.json({ ok: true })
-})
 
-router.post('/mfa/setup', requireAuth, async (req, res) => {
-  const user = users.get(req.auth.userId)
-  if (!user) {
-    res.status(401).json({ error: 'Authentication required.' })
-    return
-  }
-  const secret = generateTotpSecret()
-  user.pendingTotpSecret = secret
-  res.json({ secret })
-})
-
-router.post('/mfa/verify', requireAuth, async (req, res) => {
-  const user = users.get(req.auth.userId)
-  if (!user || !user.pendingTotpSecret) {
-    res.status(400).json({ error: 'No pending MFA setup.' })
-    return
-  }
-  const code = String(req.body?.code || '')
-  if (!verifyTotp(user.pendingTotpSecret, code)) {
-    res.status(400).json({ error: 'Invalid MFA code.' })
-    return
-  }
-  user.totpSecret = user.pendingTotpSecret
-  user.mfaEnabled = true
-  delete user.pendingTotpSecret
-  await writeAuditEvent({
-    actor: user.email,
-    action: 'mfa.enabled',
-    outcome: 'success',
-  })
-  res.json({ ok: true })
-})
-
-router.get(
-  '/users',
-  requireAuth,
-  requirePermission('users.manage'),
-  async (req, res) => {
-    const list = [...users.values()].map((u) => ({
-      email: u.email,
-      role: u.role,
-    }))
-    res.json({ items: list })
-  },
-)
-
-router.post(
-  '/users',
-  requireAuth,
-  requirePermission('users.manage'),
-  async (req, res) => {
+  router.post('/login', loginLimiter, async (req, res) => {
     const email = String(req.body?.email || '')
       .trim()
       .toLowerCase()
     const password = String(req.body?.password || '')
-    const role = String(req.body?.role || 'association-admin')
-    if (!email || password.length < 12) {
-      res
-        .status(400)
-        .json({ error: 'Valid email and 12+ char password required.' })
+    const user = await UserModel.findOne({ email })
+    const fail = async (state, status, error) => {
+      await writeAuditEvent({
+        actor: user?.email || email || 'unknown',
+        actorRole: user?.roles?.join(', ') || user?.role || 'visitor',
+        action: 'login.failed',
+        outcome: 'failure',
+        request: req,
+      })
+      if (!state || state.failedLoginAttempts >= LOGIN_FAILURE_LIMIT) {
+        res.status(401).json({ error: genericLoginError })
+      } else {
+        sendFailure(res, state, status, error)
+      }
+    }
+    if (!user?.enabled) {
+      await fail({ failedLoginAttempts: 0 }, 401, genericLoginError)
       return
     }
-    if (users.has(email)) {
-      res.status(409).json({ error: 'User already exists.' })
+    const attempt = isLoginLocked(user) ? null : await reserveAttempt(user)
+    if (!attempt) {
+      await fail(null, 401, genericLoginError)
       return
     }
-    if (isCommonPassword(password)) {
-      res.status(400).json({ error: 'Password too common.' })
+    if (!verifyPassword(password, user.passwordHash)) {
+      await fail(attempt, 401, genericLoginError)
       return
     }
-    users.set(email, {
-      email,
-      passwordHash: hashPassword(password),
-      role,
-      mfaEnabled: false,
+    const enrolling = requiresMfa(user) && !user.mfaEnabled
+    const code = String(
+      (enrolling ? req.body?.enrolmentCode : req.body?.totpCode) || '',
+    )
+    if ((enrolling || user.mfaEnabled) && !code) {
+      await releaseAttempt(user, attempt)
+      res.status(403).json({
+        code: enrolling ? 'MFA_ENROLMENT_CODE_REQUIRED' : 'MFA_REQUIRED',
+      })
+      return
+    }
+    if (enrolling) {
+      const bound = [user.id, user.pendingTotpSecret]
+      if (!user.pendingTotpSecret || !verifyTicket(code, 'enrol', bound)) {
+        await fail(attempt, 401, 'Invalid or expired enrolment code.')
+        return
+      }
+      await releaseAttempt(user, attempt)
+      res.status(403).json({
+        code: 'MFA_SETUP_REQUIRED',
+        setupToken: await createSetupChallenge(user),
+        secret: decryptSecret(user.pendingTotpSecret),
+      })
+      return
+    }
+    const totpValid = user.mfaEnabled && verifyStoredTotp(user.totpSecret, code)
+    const decision = getLoginDecision({
+      // The lock was checked and this attempt reserved above.
+      user: {
+        enabled: true,
+        mfaEnabled: user.mfaEnabled,
+        isPlatformAdmin: user.isPlatformAdmin,
+        role: user.role,
+        roles: user.roles,
+      },
+      passwordValid: true,
+      totpValid,
     })
+    if (decision !== 'allowed') {
+      await fail(attempt, 401, 'Invalid authenticator code.')
+      return
+    }
+    await clearAttempts(user)
+    const token = await createSession(
+      String(user._id),
+      await getEffectivePermissions(user),
+    )
     await writeAuditEvent({
-      actor: req.auth.userId,
-      action: 'user.created',
+      actor: user.email,
+      actorRole: user.roles?.join(', ') || user.role,
+      action: 'login.succeeded',
       targetType: 'user',
-      targetId: email,
-      outcome: 'success',
+      targetId: user.id,
+      request: req,
     })
-    res.status(201).json({ email, role })
-  },
-)
+    res.cookie('session', token, {
+      httpOnly: true,
+      secure: process.env.NODE_ENV === 'production',
+      sameSite: 'strict',
+      maxAge: SESSION_ABSOLUTE_MS,
+    })
+    res.json({ ok: true })
+  })
+  router.post('/logout', requireAuth, async (req, res) => {
+    const user = await UserModel.findById(req.auth.userId)
+      .select('email')
+      .lean()
+    await destroySession(req.auth.sessionId)
+    await writeAuditEvent({
+      actor: user?.email,
+      actorRole: req.auth.role,
+      action: 'logout.succeeded',
+      targetType: 'user',
+      targetId: req.auth.userId,
+      request: req,
+    })
+    res.clearCookie('session')
+    res.json({ ok: true })
+  })
 
-router.get(
-  '/roles',
-  requireAuth,
-  requirePermission('roles.manage'),
-  async (req, res) => {
-    res.json({ items: [...roles.values()] })
-  },
-)
+  router.get('/me', requireAuth, async (req, res) => {
+    const user = await UserModel.findById(req.auth.userId).lean()
+    if (!user || !user.enabled) {
+      res.status(401).json({ error: 'Authentication required.' })
+      return
+    }
+    res.json({
+      id: String(user._id),
+      email: user.email,
+      fullName: user.fullName,
+      role: user.role,
+      roles: user.roles?.length ? user.roles : [user.role],
+      permissions: req.auth.permissions,
+    })
+  })
 
-export { users, resetTokens, roles }
-export default router
+  router.post('/change-password', requireAuth, async (req, res) => {
+    const user = await UserModel.findById(req.auth.userId)
+    const current = String(req.body?.currentPassword || '')
+    const next = String(req.body?.newPassword || '')
+    const attempt = user && (await reserveAttempt(user))
+    if (!attempt || !verifyPassword(current, user.passwordHash)) {
+      sendFailure(res, attempt, 400, 'Current password is incorrect.')
+      return
+    }
+    await releaseAttempt(user, attempt)
+    if (next.length < 12 || isCommonPassword(next)) {
+      res.status(400).json({
+        error:
+          'Choose a password of at least 12 characters that is not commonly compromised.',
+      })
+      return
+    }
+    user.passwordHash = hashPassword(next)
+    await user.save()
+    await Promise.all([
+      destroyUserSessions(user.id),
+      PasswordResetTokenModel.deleteMany({ userId: user.id }),
+    ])
+    await writeAuditEvent({
+      actor: user.email,
+      actorRole: req.auth.role,
+      action: 'password.changed',
+      targetType: 'user',
+      targetId: user.id,
+      request: req,
+    })
+    res.json({ ok: true })
+  })
+
+  router.use(createMfaRouter({ totpLimiter }))
+  router.use(createMfaRecoveryRouter())
+
+  router.use(createAuthAdminRouter())
+  router.use(createPasswordRecoveryRouter())
+
+  return router
+}

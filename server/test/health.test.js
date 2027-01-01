@@ -1,24 +1,31 @@
 import assert from 'node:assert/strict'
-import { once } from 'node:events'
 import express from 'express'
 import test from 'node:test'
-import healthRouter from '../src/routes/health.js'
+import { createHealthRouter } from '../src/routes/health.js'
+import { withServer } from '../tests/helpers/http.js'
 
-test('GET /api/health reports service health without a database connection', async (t) => {
+async function health(connected) {
   const app = express()
-  app.use('/api/health', healthRouter)
-  const server = app.listen(0, '127.0.0.1')
-  await once(server, 'listening')
-  t.after(() => new Promise((resolve, reject) => {
-    server.close((error) => (error ? reject(error) : resolve()))
-  }))
+  app.use(
+    '/api/health',
+    createHealthRouter(() => connected),
+  )
+  return withServer(app, async (base) => {
+    const response = await fetch(`${base}/api/health`)
+    return { status: response.status, body: await response.json() }
+  })
+}
 
-  const address = server.address()
-  const response = await fetch(`http://127.0.0.1:${address.port}/api/health`)
+test('health is unavailable without a database connection', async () => {
+  assert.deepEqual(await health(false), {
+    status: 503,
+    body: { status: 'unavailable', db: 'disconnected' },
+  })
+})
 
-  assert.equal(response.status, 200)
-  assert.deepEqual(await response.json(), {
-    status: 'ok',
-    db: 'disconnected',
+test('health is ok with a database connection', async () => {
+  assert.deepEqual(await health(true), {
+    status: 200,
+    body: { status: 'ok', db: 'connected' },
   })
 })
