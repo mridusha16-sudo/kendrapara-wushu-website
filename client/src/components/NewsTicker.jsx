@@ -1,5 +1,5 @@
 import './NewsTicker.css'
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 
 export default function NewsTicker({
   items,
@@ -12,6 +12,10 @@ export default function NewsTicker({
   const [paused, setPaused] = useState(false)
   const updates = items
 
+  useEffect(() => {
+    if (error) console.error('Unable to load visitor updates', error)
+  }, [error])
+
   return (
     <div className="ticker">
       <span className="ticker-label">{label}</span>
@@ -21,7 +25,7 @@ export default function NewsTicker({
         </p>
       ) : error ? (
         <div className="ticker-request-error" role="alert">
-          <p className="ticker-empty">{error.message}</p>
+          <p className="ticker-empty">{copy.error}</p>
           <button type="button" className="ticker-retry" onClick={retry}>
             {copy.retry}
           </button>
