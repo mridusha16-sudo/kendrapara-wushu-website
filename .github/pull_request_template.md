@@ -5,9 +5,9 @@
 ## Task or requirement
 
 ## How I tested
-- [ ] Desktop
-- [ ] Mobile
-- [ ] Light mode
-- [ ] Dark mode
+- [ ] Checked on desktop
+- [ ] Checked on mobile
+- [ ] Checked in light mode
+- [ ] Checked in dark mode
 
 ## Screenshots
