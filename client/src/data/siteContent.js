@@ -4,6 +4,7 @@ export const siteContent = {
     title: 'STRENGTH IN MOTION.',
     description:
       'Building stronger athletes through the art, discipline and competitive spirit of Wushu.',
+    image: '/hero-banner-page.webp',
     missionButton: 'Discover our mission',
     trainingButton: 'Explore training',
     missionLink: 'about',
@@ -83,6 +84,7 @@ export const siteContent = {
       title: 'Train with purpose. Grow with discipline.',
       description:
         'The documented training areas are listed below. Programme details await association confirmation.',
+      image: '/dojo-training.webp',
       imageAlt: 'Wushu training in a dojo',
       areas: [
         'Technical foundations',
@@ -96,6 +98,7 @@ export const siteContent = {
       title: 'Explore Dojos',
       description:
         'Verified dojo and training-centre information will appear here.',
+      image: '/dojo-training.webp',
       imageAlt: 'A teacher guiding students during Wushu training',
       emptyTitle: 'No verified dojos are listed yet.',
       emptyDescription:
@@ -110,6 +113,8 @@ export const siteContent = {
       mapTitle: 'Official location awaiting confirmation',
       mapDescription:
         'An embedded Google Map will be added when the association confirms its address or map coordinates.',
+      directionsUrl:
+        'https://www.google.com/maps/search/?api=1&query=Kendrapara+District+Wushu+Association',
       addressTitle: 'Official address',
       addressPlaceholder: 'Pending association confirmation.',
       directionsLabel: 'Get Directions',
@@ -121,7 +126,9 @@ export const siteContent = {
       title: 'Where training meets opportunity.',
       description:
         'Association event information will appear here once verified.',
+      image: '/wushu-competition.webp',
       imageAlt: 'Wushu competition',
+      datePending: 'Date pending confirmation',
       emptyTitle: 'No verified events are published.',
       emptyDescription:
         'Event names, dates, locations and programme details will appear here when confirmed.',
@@ -131,26 +138,14 @@ export const siteContent = {
       title: 'Guidance at every level.',
       description: 'Meet the coaches and teachers guiding Wushu athletes.',
       hierarchyLabel: 'Teacher hierarchy',
+      tiers: [
+        { id: 'lead', label: 'Lead Coach' },
+        { id: 'senior', label: 'Senior Coaches' },
+        { id: 'support', label: 'Support Coaches' },
+      ],
       verificationNote:
         'Teacher names, specialties and photographs are placeholders pending association confirmation.',
       photoPending: 'Teacher photo pending confirmation',
-      records: [
-        'Head Coach',
-        'Senior Taolu Coach',
-        'Senior Sanda Coach',
-        'Assistant Coach',
-        'Strength Coach',
-        'Athlete Trainer',
-      ].map((role, index) => ({
-        id: `teacher-${index + 1}`,
-        role,
-        tier: index === 0 ? 'lead' : index < 3 ? 'senior' : 'support',
-        name: 'Name pending confirmation',
-        specialty: 'Specialty pending confirmation',
-        photo: null,
-        displayOrder: index + 1,
-        visible: true,
-      })),
     },
     news: {
       eyebrow: 'LATEST NEWS',
@@ -161,13 +156,14 @@ export const siteContent = {
       emptyDescription:
         'News articles will appear here after association-approved content is available.',
       readUpdate: 'Read update',
+      datePending: 'Date pending confirmation',
       articlePending: 'Full article content is pending publication.',
     },
     liveUpdates: {
       eyebrow: 'LIVE UPDATES',
       title: 'Stay up to date.',
       description:
-        'Published updates will appear here when a display source is configured.',
+        'Published updates automatically use the configured display source.',
     },
     achievements: {
       eyebrow: 'OUR PRIDE',
@@ -176,6 +172,7 @@ export const siteContent = {
         'Medal totals are calculated from visible individual records.',
       emptyDescription:
         'Achievement summaries will be calculated from verified individual medal records.',
+      image: '/medal-ceremony.webp',
       imageAlt: 'Medal ceremony',
       emptyTitle: 'No verified medal records are available.',
       emptyMessage:
@@ -262,6 +259,7 @@ export const siteContent = {
       submit: 'Submit preview (not sent)',
       submittedPreview:
         'This form is a frontend preview. No message was sent or stored.',
+      submitError: 'Unable to send your enquiry right now. Please try again.',
     },
     legal: {
       draftLabel: 'Draft placeholder — not association-approved',
@@ -283,6 +281,8 @@ export const siteContent = {
     loadingTitle: 'Loading content...',
     loadingDescription: 'Please wait while this content loads.',
     errorTitle: 'Unable to load content.',
+    errorDescription:
+      'This content is temporarily unavailable. Please try again.',
     retry: 'Retry',
   },
   ticker: {
@@ -290,6 +290,7 @@ export const siteContent = {
     liveLabel: 'LIVE UPDATES',
     loading: 'Loading updates...',
     empty: 'No verified updates are available to display.',
+    error: 'Updates are temporarily unavailable. Please try again.',
     retry: 'Retry',
     pause: 'Pause',
     resume: 'Resume',

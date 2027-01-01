@@ -62,9 +62,11 @@ Start the backend separately when needed:
 npm run dev --prefix server
 ```
 
-The visitor frontend currently uses local sample/empty data and does not
-require the backend. No admin panel, authentication, or database-backed
-content management is included in this milestone.
+The visitor frontend uses local sample/empty data by default and does not
+require the backend. Remote visitor content is enabled only when
+`VITE_USE_API=true` is set before starting Vite or building. Demo mode takes
+precedence over the remote API. No admin panel, authentication, or
+database-backed content management is included in this milestone.
 
 ## Demo data
 
@@ -80,6 +82,13 @@ In Bash, use `VITE_DEMO_DATA=true npm run dev --prefix client`. Vite must be
 restarted after changing the value. To turn demo mode off, unset the variable
 or set it to `false` and restart. The site shows a **Demo data** badge while
 demo mode is enabled. Never use these records as association information.
+
+## Embedded video keyboard access
+
+Escape closes a video dialog when focus is on its controls. When focus is
+inside the cross-origin YouTube player, Escape may not reach the dialog. Use
+Shift+Tab to move back through the player controls to the Close button, then
+press Enter or Space. Closing returns focus to the video card's button.
 
 ## Quality checks
 

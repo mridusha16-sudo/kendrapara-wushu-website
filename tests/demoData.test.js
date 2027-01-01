@@ -17,16 +17,20 @@ import { getCalendarDays } from '../client/src/utils/calendarDays.js'
 import { getLiveUpdateItems } from '../client/src/utils/liveUpdates.js'
 import { getMedalSummary } from '../client/src/utils/medalSummary.js'
 import { orderedRecords } from '../client/src/utils/records.js'
-import { getEventDaysInMonth } from '../client/src/utils/dateRanges.js'
+import {
+  formatDateRange,
+  getEventDaysInMonth,
+} from '../client/src/utils/dateRanges.js'
+import { isYouTubeUrl } from '../client/src/utils/urls.js'
 import { getAchievements } from '../client/src/services/achievementsService.js'
 import { getDojos } from '../client/src/services/dojosService.js'
 import { getEvents } from '../client/src/services/eventsService.js'
 import { getFaqs } from '../client/src/services/faqsService.js'
 import { getGalleryAlbums } from '../client/src/services/galleryService.js'
 import { getLiveUpdates, getNews } from '../client/src/services/newsService.js'
-import { getSiteContent } from '../client/src/services/siteContentService.js'
 import { getSponsorsAndPartnerships } from '../client/src/services/sponsorsService.js'
 import { getVideos } from '../client/src/services/videosService.js'
+import { getTeachers } from '../client/src/services/teachersService.js'
 
 const recordLists = [
   demoNewsRecords,
@@ -79,7 +83,11 @@ test('demo records are explicitly fictional and exercise very long titles', () =
 
   assert.match(demoText, /DEMO ONLY|Demo /)
   assert.ok(demoNewsRecords[0].headline.length > 120)
-  assert.match(demoVideoRecords[0].videoUrl, /^https:\/\/example\.com\//)
+})
+
+test('one demo video uses a valid public Wushu YouTube URL', () => {
+  assert.equal(isYouTubeUrl(demoVideoRecords[0].videoUrl), true)
+  assert.match(demoVideoRecords[0].title, /^DEMO ONLY:/)
 })
 
 test('demo calendar data produces highlighted days in the expected month', () => {
@@ -93,6 +101,15 @@ test('demo calendar data produces highlighted days in the expected month', () =>
     overlappingDays.filter((day) => calendarDays.includes(day)),
     [13, 19, 20, 21],
   )
+})
+
+test('every demo event has a formatted start date for its card', () => {
+  for (const event of demoEventRecords.filter((record) => record.visible)) {
+    assert.notEqual(
+      formatDateRange(event.startDate, event.endDate, 'en-US'),
+      '',
+    )
+  }
 })
 
 test('demo medal counting excludes hidden records', () => {
@@ -180,7 +197,7 @@ test('default production services do not return fictional demo records', async (
     medals,
     sponsors,
     faqs,
-    site,
+    teachers,
   ] = await Promise.all([
     getNews(),
     getLiveUpdates(),
@@ -191,7 +208,7 @@ test('default production services do not return fictional demo records', async (
     getAchievements(),
     getSponsorsAndPartnerships(),
     getFaqs(),
-    getSiteContent(),
+    getTeachers(),
   ])
   const records = [
     ...news,
@@ -203,7 +220,7 @@ test('default production services do not return fictional demo records', async (
     ...medals,
     ...sponsors,
     ...faqs,
-    ...site.content.sections.teachers.records,
+    ...teachers,
   ]
 
   assert.equal(

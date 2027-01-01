@@ -17,7 +17,7 @@ export default function TrainingSection({ content }) {
       <div className="training-layout">
         <figure className="training-visual">
           <img
-            src={getImageUrl('/dojo-training.webp')}
+            src={getImageUrl(copy.image)}
             alt={copy.imageAlt}
             loading="lazy"
             decoding="async"

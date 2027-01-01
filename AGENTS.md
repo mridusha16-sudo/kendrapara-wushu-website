@@ -64,14 +64,29 @@
 - Demo records must be visibly labelled as fictional and must never be presented
   as verified association information.
 - Optimise website images as WebP with lowercase-hyphen filenames. Use
-  `getImageUrl()` from the media service instead of manual cache parameters.
-- Validate external URLs before using them. Only allow HTTP(S) values, and only
-  embed YouTube URLs through `youtube-nocookie.com`.
+  `getImageUrl()` for every image; components must not hardcode image paths.
+- Validate external URLs before using them. Sponsor and video links must use
+  HTTPS, and YouTube embeds must use `youtube-nocookie.com`.
 - Store event ranges in `YYYY-MM-DD` `startDate`/`endDate` fields, not separate
   year, month or day fields.
+- Store all dates, including news publication dates, as `YYYY-MM-DD`.
+- Search the whole project for old field names whenever a field is renamed or
+  removed.
+- Use browser storage only through `client/src/utils/storage.js`, with safe
+  error handling.
+- Load heavy embeds such as video players and maps only after visitors open
+  them.
+- Never leave empty files. Records with IDs, visibility and display order belong
+  in data files and must be served through services.
+- Show visitors friendly error messages and log technical errors for debugging.
+- Update `client/public/favicon.svg` only when explicitly requested, using a
+  simple placeholder rather than an unverified association logo.
 - Preserve the visitor/single-page scope; do not add admin, authentication or
   database-backed content management unless a future milestone explicitly
   authorises it.
 - Do not invent association data. Preserve working UI and Git worktree changes.
 - Do not push, merge or create pull requests unless the user explicitly requests
-  it. Use a feature branch and commit only user-approved changes.
+  it. Use a feature branch, make one commit per logical fix, and commit only
+  user-approved changes.
+- Test desktop and mobile layouts, light and dark themes, and demo mode before
+  marking visual verification complete. Use one pull request per task.

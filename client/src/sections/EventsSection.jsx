@@ -7,6 +7,7 @@ import SectionTitle from '../components/SectionTitle.jsx'
 import { useAsyncData } from '../hooks/useAsyncData.js'
 import { getEvents } from '../services/eventsService.js'
 import { getImageUrl } from '../services/mediaService.js'
+import { formatDateRange } from '../utils/dateRanges.js'
 
 export default function EventsSection({ content }) {
   const copy = content.sections.events
@@ -22,7 +23,7 @@ export default function EventsSection({ content }) {
       />
       <div className="event-overview">
         <img
-          src={getImageUrl('/wushu-competition.webp')}
+          src={getImageUrl(copy.image)}
           alt={copy.imageAlt}
           loading="lazy"
           decoding="async"
@@ -40,14 +41,17 @@ export default function EventsSection({ content }) {
               <article className="event-record-card" key={event.id}>
                 {event.image && (
                   <img
-                    src={event.image}
+                    src={getImageUrl(event.image)}
                     alt=""
                     loading="lazy"
                     decoding="async"
                   />
                 )}
                 <div>
-                  <span>{event.dateLabel}</span>
+                  <span>
+                    {formatDateRange(event.startDate, event.endDate) ||
+                      copy.datePending}
+                  </span>
                   <h3>{event.title}</h3>
                   <p>{event.category}</p>
                   <p>{event.location}</p>

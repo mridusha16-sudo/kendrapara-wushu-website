@@ -1,4 +1,4 @@
-const SAFE_PROTOCOLS = new Set(['http:', 'https:'])
+const SAFE_PROTOCOLS = new Set(['https:'])
 const YOUTUBE_ID_PATTERN = /^[A-Za-z0-9_-]{11}$/
 
 export function isSafeUrl(value) {

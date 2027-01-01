@@ -2,6 +2,7 @@ import assert from 'node:assert/strict'
 import test from 'node:test'
 import {
   eventOverlapsMonth,
+  formatDate,
   formatDateRange,
   getEventDaysInMonth,
   isValidDateString,
@@ -15,6 +16,8 @@ test('date strings require valid YYYY-MM-DD values', () => {
 })
 
 test('date ranges format a same-day and multi-day event', () => {
+  assert.equal(formatDate('2026-12-13', 'en-US'), 'Dec 13, 2026')
+  assert.equal(formatDate('not-a-date', 'en-US'), '')
   assert.equal(
     formatDateRange('2026-12-13', '2026-12-13', 'en-US'),
     'Dec 13, 2026',

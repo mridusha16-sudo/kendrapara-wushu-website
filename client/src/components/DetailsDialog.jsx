@@ -1,5 +1,7 @@
 import './DetailsDialog.css'
-import { useId, useRef } from 'react'
+import { useId, useRef, useState } from 'react'
+import { getImageUrl } from '../services/mediaService.js'
+import { getYouTubeEmbedUrl } from '../utils/urls.js'
 
 export default function DetailsDialog({
   actionLabel,
@@ -19,6 +21,10 @@ export default function DetailsDialog({
   const triggerRef = useRef(null)
   const titleId = useId()
   const descriptionId = useId()
+  const [isOpen, setIsOpen] = useState(false)
+  const safeVideoEmbedUrl = videoEmbedUrl
+    ? getYouTubeEmbedUrl(videoEmbedUrl)
+    : null
 
   function openDialog(event) {
     const dialog = dialogRef.current
@@ -26,10 +32,14 @@ export default function DetailsDialog({
 
     triggerRef.current = event.currentTarget
     dialog.showModal()
+    setIsOpen(true)
   }
 
   function closeDialog() {
-    if (dialogRef.current?.open) dialogRef.current.close()
+    if (dialogRef.current?.open) {
+      setIsOpen(false)
+      dialogRef.current.close()
+    }
   }
 
   function handleCancel(event) {
@@ -37,7 +47,16 @@ export default function DetailsDialog({
     closeDialog()
   }
 
+  function handleKeyDown(event) {
+    if (event.key === 'Escape') {
+      event.preventDefault()
+      event.stopPropagation()
+      closeDialog()
+    }
+  }
+
   function restoreTriggerFocus() {
+    setIsOpen(false)
     triggerRef.current?.focus()
     triggerRef.current = null
   }
@@ -59,6 +78,7 @@ export default function DetailsDialog({
         aria-describedby={description ? descriptionId : undefined}
         onCancel={handleCancel}
         onClose={restoreTriggerFocus}
+        onKeyDown={handleKeyDown}
       >
         <div className="details-dialog-content">
           <button
@@ -73,13 +93,18 @@ export default function DetailsDialog({
           {eyebrow && <span className="details-dialog-eyebrow">{eyebrow}</span>}
           <h2 id={titleId}>{title}</h2>
           {image && (
-            <img className="details-dialog-image" src={image} alt={imageAlt} />
+            <img
+              className="details-dialog-image"
+              src={getImageUrl(image)}
+              alt={imageAlt}
+            />
           )}
-          {videoEmbedUrl && (
+          {isOpen && safeVideoEmbedUrl && (
             <div className="details-dialog-video">
               <iframe
-                src={videoEmbedUrl}
+                src={safeVideoEmbedUrl}
                 title={title}
+                loading="lazy"
                 allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
                 referrerPolicy="strict-origin-when-cross-origin"
                 allowFullScreen

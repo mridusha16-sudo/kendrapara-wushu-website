@@ -8,6 +8,7 @@ import { getGalleryAlbums } from '../client/src/services/galleryService.js'
 import { getLiveUpdates, getNews } from '../client/src/services/newsService.js'
 import { getSiteContent } from '../client/src/services/siteContentService.js'
 import { getSponsorsAndPartnerships } from '../client/src/services/sponsorsService.js'
+import { getTeachers } from '../client/src/services/teachersService.js'
 import { getVideos } from '../client/src/services/videosService.js'
 
 const unorderedRecords = [
@@ -27,6 +28,7 @@ test('record services return promises with visible records in display order', as
     getAchievements(unorderedRecords),
     getSponsorsAndPartnerships(unorderedRecords),
     getFaqs(unorderedRecords),
+    getTeachers(unorderedRecords),
   ])
 
   for (const result of serviceResults) {
@@ -137,6 +139,14 @@ test('site content service returns copy, navigation, config, and enquiry types',
     'Other',
   ])
   assert.equal(result.content.hero.title, 'STRENGTH IN MOTION.')
+  assert.deepEqual(
+    result.content.sections.teachers.tiers.map(({ label }) => label),
+    ['Lead Coach', 'Senior Coaches', 'Support Coaches'],
+  )
+  assert.equal(
+    result.content.sections.location.directionsUrl,
+    'https://www.google.com/maps/search/?api=1&query=Kendrapara+District+Wushu+Association',
+  )
   assert.equal(
     result.navigation.primary.some((link) => link.id === 'gallery'),
     true,
@@ -160,9 +170,8 @@ test('site content service returns copy, navigation, config, and enquiry types',
   assert.equal(result.config.newsDisplayLimit, Number.MAX_SAFE_INTEGER)
 })
 
-test('site content service returns visible teacher records in display order', async () => {
-  const result = await getSiteContent()
-  const teachers = result.content.sections.teachers.records
+test('teacher service returns visible records in display order', async () => {
+  const teachers = await getTeachers()
 
   assert.deepEqual(
     teachers.map(({ role }) => role),
@@ -195,6 +204,7 @@ test('content service functions return promises', () => {
     getAchievements(),
     getSponsorsAndPartnerships(),
     getFaqs(),
+    getTeachers(),
     getSiteContent(),
   ]
 

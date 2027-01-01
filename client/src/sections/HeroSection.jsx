@@ -9,7 +9,7 @@ export default function HeroSection({ content }) {
       id="home"
       className="hero"
       style={{
-        backgroundImage: `url('${getImageUrl('/hero-banner-page.webp')}')`,
+        backgroundImage: `url('${getImageUrl(hero.image)}')`,
       }}
     >
       <div className="hero-overlay">
