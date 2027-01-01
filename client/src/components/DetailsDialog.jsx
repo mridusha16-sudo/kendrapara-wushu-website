@@ -36,12 +36,23 @@ export default function DetailsDialog({
   }
 
   function closeDialog() {
-    if (dialogRef.current?.open) dialogRef.current.close()
+    if (dialogRef.current?.open) {
+      setIsOpen(false)
+      dialogRef.current.close()
+    }
   }
 
   function handleCancel(event) {
     event.preventDefault()
     closeDialog()
+  }
+
+  function handleKeyDown(event) {
+    if (event.key === 'Escape') {
+      event.preventDefault()
+      event.stopPropagation()
+      closeDialog()
+    }
   }
 
   function restoreTriggerFocus() {
@@ -67,6 +78,7 @@ export default function DetailsDialog({
         aria-describedby={description ? descriptionId : undefined}
         onCancel={handleCancel}
         onClose={restoreTriggerFocus}
+        onKeyDown={handleKeyDown}
       >
         <div className="details-dialog-content">
           <button

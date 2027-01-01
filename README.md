@@ -81,6 +81,13 @@ restarted after changing the value. To turn demo mode off, unset the variable
 or set it to `false` and restart. The site shows a **Demo data** badge while
 demo mode is enabled. Never use these records as association information.
 
+## Embedded video keyboard access
+
+Escape closes a video dialog when focus is on its controls. When focus is
+inside the cross-origin YouTube player, Escape may not reach the dialog. Use
+Shift+Tab to move back through the player controls to the Close button, then
+press Enter or Space. Closing returns focus to the video card's button.
+
 ## Quality checks
 
 Run the complete local CI sequence from the repository root:
